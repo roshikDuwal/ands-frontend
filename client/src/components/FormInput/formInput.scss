@@ -1,0 +1,16 @@
+.formInput{
+    padding: 10px;
+    
+    >input{
+        padding: 12px;
+        margin: 10px 0px;
+        width: 100%;
+    }
+}
+
+div{
+    >textarea{
+        padding: 12px;
+        width: 100%;
+    }
+}
