@@ -22,11 +22,7 @@ export type ContactFormStatus = 'idle' | 'submitting' | 'success' | 'error'
 
 type FieldElement = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
 
-/**
- * Contact form state with inline validation:
- * a field is checked when the visitor leaves it, and re-checked as they type once it has shown an error,
- * so messages never appear while someone is still typing for the first time.
- */
+
 export function useContactForm() {
   const [values, setValues] = useState<ContactFormValues>(EMPTY_CONTACT_FORM)
   const [errors, setErrors] = useState<ContactFormErrors>({})

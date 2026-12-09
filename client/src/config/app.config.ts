@@ -3,21 +3,16 @@ export const appConfig = {
   fullName: 'Accounting and Digital Shoutout',
   description: 'Digital ShoutOut is a social media content creating agency.',
   keywords: 'ands nepal, accounting and digital shoutout, accounting, digital shoutout',
-  /** Name shown in the header, footer and copyright, matching the logo */
   brandName: 'ANDS Consulting Group',
-  /** The core promise; used in the footer */
   tagline: 'Your finances and compliance, in order, so you can run your business without the stress.',
   copyrightYear: 2022,
-  /** MOCK: replace with the firm's real ICAN registration */
   registration: 'ICAN Firm Reg. No. 0000',
 
   contact: {
     email: 'ands.consult@gmail.com',
     primaryPhone: '+977-9840090620',
     phones: ['9843651620', '9864837989', '9840090620'],
-    /** MOCK: replace with the real WhatsApp number, digits only with country code */
     whatsapp: '9779840090620',
-    /** MOCK: replace with the real office hours */
     officeHours: 'Sun–Fri, 10:00 AM – 5:00 PM',
     address: 'Sallahghari, Bhaktapur (Near Burger House)',
     directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=27.6704107,85.4096544',
@@ -31,5 +26,5 @@ export const appConfig = {
   },
 } as const
 
-/** Builds a page <title>, e.g. "About Us | ANDS". */
+
 export const pageTitle = (title?: string) => (title ? `${title} | ${appConfig.name}` : appConfig.name)

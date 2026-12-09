@@ -1,7 +1,3 @@
-/**
- * Single place for every icon the site uses, so swapping an icon set later touches one file.
- * Material Design icons from react-icons match the MUI icons the site used before.
- */
 export {
   MdArrowForward as ArrowRightIcon,
   MdArrowOutward as ExternalIcon,
