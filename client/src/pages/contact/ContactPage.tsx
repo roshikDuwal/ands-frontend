@@ -1,37 +1,49 @@
-import { ToastContainer } from 'react-toastify'
+import { SectionHeading } from '@/components/common/typography'
 import { ContactForm } from '@/components/feature/contact/contactForm'
-import { OfficeDetails } from '@/components/feature/contact/officeDetails'
+import { OfficeInfo } from '@/components/feature/contact/officeInfo'
+import { PageHero } from '@/components/shared/pageHero'
 import { appConfig } from '@/config/app.config'
-import { useScrollAnimations } from '@/hooks/common/useScrollAnimations'
+import { ROUTES } from '@/constants/routes/route.constants'
+
 
 export function ContactPage() {
-  useScrollAnimations()
-
   return (
-    <div className="p-4 font-roboto md:p-0">
-      <ToastContainer position="top-center" limit={1} />
+    <>
+      <PageHero
+        breadcrumbs={[{ label: 'Home', to: ROUTES.home }, { label: 'Contact' }]}
+        eyebrow="Contact us"
+        title="Let’s talk about your business"
+        lead="Call, message or visit us, or send a note below. Tell us what you need and the right person will get back to you."
+      />
 
-      <div className="flex w-full flex-col justify-center tracking-[1px] md:flex-row">
-        <section className="flex w-full flex-col items-center justify-center bg-panel-warm p-2.5 text-center shadow-[0_-3px_10px_-5px_black] md:w-[55%] md:shadow-[-3px_0_10px_-5px_black]">
-          <h1 className="mt-4 mb-2 text-[30px] leading-tight font-black capitalize">
-            We love to hear from you
-          </h1>
-          <ContactForm />
-        </section>
+      <section className='pb-20' >
+        <div className="page-container">
+          <div className="mt-16 grid gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-7">
+              <SectionHeading
+                align="left"
+                eyebrow="Send a message"
+                title="Tell us what you need"
+                lead="Fill in the form and we’ll get back to you as soon as we can."
+                className="mb-8"
+              />
+              <ContactForm />
+            </div>
 
-        <section className="flex w-full flex-col items-center justify-center pt-12 shadow-[0_3px_10px_-5px_black] md:w-[35%] md:justify-start md:shadow-[5px_0_10px_-5px_black]">
-          <OfficeDetails />
-        </section>
-      </div>
+            <aside className="lg:col-span-5" aria-label="Our office">
+              <OfficeInfo />
+            </aside>
+          </div>
+        </div>
+      </section>
 
       <iframe
         title={`Map to the ${appConfig.name} office`}
         src={appConfig.contact.mapEmbedUrl}
-        className="block h-[350px] w-full border-0"
-        allowFullScreen
+        className="block h-[320px] w-full border-0 lg:h-[420px]"
         loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"
       />
-    </div>
+    </>
   )
 }

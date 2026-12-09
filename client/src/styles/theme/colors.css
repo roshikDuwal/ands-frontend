@@ -1,0 +1,16 @@
+/* Colour tokens: `text-brand-teal`, `bg-panel`, `border-muted`… */
+@theme {
+  /* From the logo: teal of "CONSULTING GROUP", near-black of the mark */
+  --color-ink: #1a2326;
+  --color-brand-teal: #1b5e6b;
+  --color-brand-teal-dark: #134751;
+  --color-brand-teal-light: #e9f2f3;
+  --color-muted: #5b6970;
+
+  /* Form errors only: red is not a brand colour */
+  --color-danger: #b42318;
+
+  /* Surfaces */
+  --color-panel: #f4f7f8;
+  --color-panel-warm: #faf8f7;
+}

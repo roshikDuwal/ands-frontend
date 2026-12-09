@@ -1,63 +1,173 @@
-import introPoster from '@/assets/images/intro-poster.webp'
-import introVideo from '@/assets/videos/intro.mp4'
-import { VideoBanner } from '@/components/shared/videoBanner'
+import { Card } from '@/components/common/card'
+import { SectionHeading, typography } from '@/components/common/typography'
+import { NextStep } from '@/components/shared/nextStep'
+import { PageHero } from '@/components/shared/pageHero'
+import { Photo } from '@/components/shared/photo'
 import { appConfig } from '@/config/app.config'
-import { MailIcon, PhoneIcon } from '@/icons'
+import { TEAM, VALUES } from '@/constants/content/company.constants'
+import { HOME_STATS } from '@/constants/content/home.constants'
+import { ROUTES } from '@/constants/routes/route.constants'
 
-const body = 'mb-4 font-roboto text-[15px] leading-[26px] font-medium'
-
+/**
+ * Who the firm is, in order: the promise → the people in one picture → the story →
+ * what we stand for → the promise in our own words → the team → see how we can help.
+ */
 export function AboutPage() {
   return (
     <>
-      <div className="px-[5%]">
-        <VideoBanner src={introVideo} poster={introPoster} loading="eager" heightClassName="h-[60vh]" />
-      </div>
+      <PageHero
+        breadcrumbs={[{ label: 'Home', to: ROUTES.home }, { label: 'About us' }]}
+        eyebrow="About us"
+        title="Do business without the stress. We’ll take care of the numbers."
+        lead={`${appConfig.brandName} provides accounting, auditing, taxation and consulting services, working closely with every client to match our work to their specific needs.`}
+      />
 
-      <section className="flex w-full flex-col items-center py-[30px] text-center tracking-[1px]">
-        <div className="w-[90%] border-l-4 border-[#ececec] pl-2.5 md:w-[70%]">
-          <p className="mb-2 text-center font-black text-brand-purple italic">
-            “Do the business with no stress, we will take care of your finances and compliances.”
-          </p>
-          <p className={`${body} text-justify`}>
-            With the belief that the key to providing the professional accounting and consulting services is
-            to match them with the client’s specific needs, the firm has been working closely with its clients
-            and has been providing accounting, auditing, taxation, and consulting services.
-          </p>
-        </div>
+      <Story />
+      <Values />
+      <OurPromise />
+      <Team />
 
-        <div className="mt-10 w-[90%] text-justify md:w-[70%]">
-          <h1 className="mb-2 font-raleway text-2xl leading-7 font-bold">
-            About {appConfig.name} ({appConfig.fullName})
-          </h1>
-          <p className={body}>
-            Professionalism in service is what the firm strives for. We are a group of persons who are capable
-            of dealing with the actual need of the clients.
-          </p>
-          <p className={body}>
-            The combination of the firm’s expertise, high standards of services, experience of specialized
-            team members and the energy of individual staff reflects upon the firm’s outstanding
-            performance.The firm emphasizes on the fact that it is extremely important to continually educate
-            themselves in order to improve their knowledge and technical expertise.
-          </p>
-          <p className={body}>
-            The firm is devoted to integrity in their efforts, in their commitments to clients and their
-            people and in their conduct.
-          </p>
-        </div>
-
-        <ul className="flex w-[90%] flex-wrap items-center justify-start md:w-4/5">
-          <li className="mx-5 my-1.5 hidden items-center gap-1 sm:flex">
-            <PhoneIcon className="size-6 shrink-0" aria-hidden />
-            <span className="font-roboto text-sm leading-[26px]">{appConfig.contact.phones.join(' , ')}</span>
-          </li>
-          <li className="mx-5 my-1.5 flex items-center gap-1">
-            <MailIcon className="size-6 shrink-0" aria-hidden />
-            <a href={`mailto:${appConfig.contact.email}`} className="font-roboto text-sm leading-[26px]">
-              {appConfig.contact.email}
-            </a>
-          </li>
-        </ul>
-      </section>
+      <NextStep
+        title="See how we can help"
+        description="From audit and assurance to corporate finance, find the service that fits your business."
+        to={ROUTES.services.root}
+        cta="Explore our services"
+      />
     </>
+  )
+}
+
+function Story() {
+  return (
+    <section className="section-y">
+      <div className="page-container">
+        <Photo
+          shot="teamGroup"
+          priority
+          className="aspect-[4/3] w-full rounded-2xl sm:aspect-[16/9] lg:aspect-[21/9]"
+        />
+
+        <dl className="mt-8 grid grid-cols-3 gap-4 border-b border-ink/10 pb-8 lg:mt-10">
+          {HOME_STATS.map((stat) => (
+            <div key={stat.label} className="flex flex-col-reverse gap-1">
+              <dt className={`${typography.small} text-muted`}>{stat.label}</dt>
+              <dd className={`${typography.h2} text-brand-teal tabular-nums`}>{stat.value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <div className="mt-12 grid gap-8 lg:mt-16 lg:grid-cols-12 lg:gap-16">
+          <SectionHeading
+            align="left"
+            eyebrow="Who we are"
+            title="Professionalism, matched to what each client needs"
+            className="lg:col-span-5"
+          />
+          <div className={`space-y-5 lg:col-span-7 ${typography.body} text-ink`}>
+            <p className={`${typography.lead} text-muted`}>
+              Professionalism in service is what the firm strives for. We are a group of people capable of
+              dealing with the actual needs of our clients.
+            </p>
+            <p>
+              The combination of the firm’s expertise, high standards of service, the experience of a
+              specialised team and the energy of each member of staff is reflected in the firm’s performance.
+            </p>
+            <p>
+              We believe it is extremely important to keep learning, so we continually improve our knowledge
+              and technical expertise, and combine careful research with the most effective tools available
+              today.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Values() {
+  return (
+    <section className="bg-panel section-y">
+      <div className="page-container">
+        <SectionHeading
+          eyebrow="What we stand for"
+          title="The principles behind every engagement"
+          lead="Three commitments that shape how we work with you, from the first conversation onwards."
+        />
+
+        <ol className="mt-10 grid gap-4 md:grid-cols-3 lg:gap-6">
+          {VALUES.map(({ title, description, icon: Icon }, index) => (
+            <li key={title} className="reveal">
+              <Card as="article" padding="lg" className="flex h-full flex-col">
+                <div className="flex items-center justify-between">
+                  <span className="grid size-12 place-items-center rounded-xl bg-brand-teal-light text-brand-teal">
+                    <Icon className="size-6" aria-hidden />
+                  </span>
+                  <span className={`${typography.eyebrow} text-muted tabular-nums`} aria-hidden>
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                </div>
+                <h3 className={`mt-6 ${typography.h3} text-ink`}>{title}</h3>
+                <p className={`mt-2 ${typography.body} text-muted`}>{description}</p>
+              </Card>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )
+}
+
+/** The firm's own promise, given room to breathe */
+function OurPromise() {
+  return (
+    <section className="bg-brand-teal-dark section-y text-white">
+      <div className="page-container">
+        <figure className="mx-auto max-w-4xl reveal text-center">
+          <span className="block font-primary text-display leading-none text-brand-teal-light/60" aria-hidden>
+            “
+          </span>
+          <blockquote className={`-mt-4 ${typography.h1} text-balance text-white`}>
+            Do business with no stress. We’ll take care of your finances and compliance.
+          </blockquote>
+          <figcaption className={`mt-6 ${typography.eyebrow} text-brand-teal-light`}>
+            The ANDS promise
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  )
+}
+
+function Team() {
+  return (
+    <section className="section-y">
+      <div className="page-container">
+        <SectionHeading
+          align="left"
+          eyebrow="Our people"
+          title="The team you’ll work with"
+          lead="Qualified accountants and advisers who take the time to understand your business."
+        />
+
+        <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-x-6">
+          {TEAM.map((member, index) => (
+            <li key={`${member.role}-${index}`} className="reveal">
+              <Photo
+                shot="portrait"
+                src={member.photo}
+                alt={`${member.name}, ${member.role}`}
+                labelled={false}
+                className="aspect-[4/5] w-full rounded-2xl"
+              />
+              <h3 className={`mt-4 ${typography.h4} text-ink`}>{member.name}</h3>
+              <p className={`mt-0.5 ${typography.small} text-brand-teal`}>{member.role}</p>
+              {member.credentials && (
+                <p className={`${typography.caption} text-muted`}>{member.credentials}</p>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   )
 }

@@ -3,38 +3,6 @@ import { ROUTES } from '@/constants/routes/route.constants'
 
 const { services } = ROUTES
 
-export const SERVICE_CATEGORIES: ServiceSummary[] = [
-  {
-    title: 'Audit And Assurance',
-    description:
-      'We maintain excellent relationships with our clients by taking the time to truly understand their business and provide a quality led, risk-focused service.',
-    to: services.auditAndAssurance.root,
-  },
-  {
-    title: 'Business Services',
-    description:
-      "There are very few advisers who can provide the full spectrum of corporate finance advice to middle market businesses both public and private – ANDS's corporate finance team can.",
-    to: services.businessServices.root,
-  },
-  {
-    title: 'Corporate Finance',
-    description:
-      'From fast-growing start-ups to established family businesses and public entities, we help to plan and negotiate the changes associated with growth.',
-    to: services.corporateFinance.root,
-  },
-  {
-    title: 'Dispute Services',
-    description:
-      'Maintaining lean, efficient business processes is a critical part of keeping in front of the competition. We can help you to face these challenges, ensuring you are amongst those that continue to prosper into the future.',
-  },
-  {
-    title: 'Management Consultancy',
-    description:
-      'At ANDS. we provide a spectrum of services to help you on the routines and responsibilities of running your company, managing the business and its money.',
-    to: services.managementConsultancy,
-  },
-]
-
 export const AUDIT_AND_ASSURANCE_SERVICES: ServiceSummary[] = [
   {
     title: 'NAS reporting',

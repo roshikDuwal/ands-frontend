@@ -1,40 +1,44 @@
 import type { ReactNode } from 'react'
+import { typography } from '@/components/common/typography'
 import type { ServiceSummary } from '@/model/services/service.model'
 import { ServiceArticle } from '../serviceArticle'
-import { ServiceCard } from '../serviceCard'
+import { ServiceList } from '../serviceList'
 
 interface ServiceOverviewProps {
   title: string
+  /** Shown above the title; defaults to "Our services" */
+  eyebrow?: string
   /** Introductory copy shown under the title */
   children?: ReactNode
   services: ServiceSummary[]
-  /** Heading above the cards; pass null to hide it */
+  /** Heading above the list; pass null to hide it */
   servicesHeading?: string | null
+  /** Show the service menu beside the content. Off for pages outside the services section. */
+  showRelated?: boolean
 }
 
-/** Service category page: an introduction followed by cards for each service in the category. */
+/** Service category page: an introduction followed by the services in the category. */
 export function ServiceOverview({
   title,
+  eyebrow,
   children,
   services,
-  servicesHeading = 'Our Services',
+  servicesHeading = 'What we offer',
+  showRelated,
 }: ServiceOverviewProps) {
   return (
-    <>
-      <ServiceArticle title={title}>{children}</ServiceArticle>
-
-      <div className="flex w-full justify-center px-2.5 pt-[50px] tracking-[1px]">
-        <div className="mb-[30px] flex w-4/5 flex-col items-center">
-          {servicesHeading && (
-            <h2 className="mb-2.5 w-full text-left font-raleway text-[28px] leading-7 font-extrabold">
-              {servicesHeading}
-            </h2>
-          )}
-          {services.map((service) => (
-            <ServiceCard key={service.title} service={service} layout="list" />
-          ))}
+    <ServiceArticle
+      eyebrow={eyebrow}
+      title={title}
+      showRelated={showRelated}
+      after={
+        <div className={children ? 'mt-12' : undefined}>
+          {servicesHeading && <h2 className={`mb-6 ${typography.h2} text-ink`}>{servicesHeading}</h2>}
+          <ServiceList services={services} />
         </div>
-      </div>
-    </>
+      }
+    >
+      {children}
+    </ServiceArticle>
   )
 }

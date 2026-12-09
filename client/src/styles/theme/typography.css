@@ -1,0 +1,71 @@
+/*
+ * Typography tokens: `font-primary`, `text-h1`, `text-body`…
+ * When to use each role: docs/typography.md
+ */
+@theme {
+  /*
+   * Fonts, both taken from the logo.
+   * Primary: Montserrat, the geometric sans of "CONSULTING GROUP". Headings, labels, navigation.
+   * Secondary: Inter, a neutral sans for reading. Body text, descriptions, forms.
+   * Loaded from Google Fonts in src/routes/__root.tsx.
+   */
+  --font-primary: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+  --font-secondary: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  /*
+   * Type scale. Each role sets size, line height, letter spacing and weight in one class.
+   * Tailwind's default sizes are removed so every text uses a role.
+   * Display to h3 scale smoothly with the screen width on a 1.2 ratio
+   * (sizes are from 360px to 1280px screens); reading sizes stay fixed.
+   * Montserrat is wide and looks larger than most fonts at the same size, so headings stay modest.
+   */
+  --text-*: initial;
+
+  --text-display: clamp(2.25rem, 1.76rem + 2.17vw, 3.5rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.01em;
+  --text-display--font-weight: 800;
+
+  --text-h1: clamp(1.75rem, 1.455rem + 1.3vw, 2.5rem);
+  --text-h1--line-height: 1.2;
+  --text-h1--letter-spacing: -0.015em;
+  --text-h1--font-weight: 700;
+
+  --text-h2: clamp(1.5rem, 1.3rem + 0.87vw, 2rem);
+  --text-h2--line-height: 1.25;
+  --text-h2--letter-spacing: -0.01em;
+  --text-h2--font-weight: 600;
+
+  --text-h3: clamp(1.125rem, 1.05rem + 0.33vw, 1.3125rem);
+  --text-h3--line-height: 1.35;
+  --text-h3--font-weight: 600;
+
+  --text-h4: 1.0625rem;
+  --text-h4--line-height: 1.4;
+  --text-h4--font-weight: 600;
+
+  /* Small capitals label above headings: echoes "CONSULTING GROUP" in the logo */
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1.2;
+  --text-eyebrow--letter-spacing: 0.2em;
+  --text-eyebrow--font-weight: 600;
+
+  /* Buttons, navigation and other short actions */
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.25;
+  --text-label--letter-spacing: 0.06em;
+  --text-label--font-weight: 600;
+
+  --text-lead: clamp(1.0625rem, 1.014rem + 0.22vw, 1.1875rem);
+  --text-lead--line-height: 1.65;
+
+  --text-body: 1rem;
+  --text-body--line-height: 1.7;
+
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.6;
+
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.5;
+  --text-caption--letter-spacing: 0.01em;
+}

@@ -1,0 +1,45 @@
+/*
+ * Animation tokens: `animate-fade-in`, `reveal`… and the keyframes they use.
+ * Rules: animate only transform and opacity, keep UI feedback to 150–300ms,
+ * never loop forever, and always respect "reduce motion".
+ */
+@theme {
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-fade-in: fade-in 200ms var(--ease-out-soft);
+}
+
+/* Small elements appearing, e.g. the back-to-top button */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+/*
+ * `reveal`: the element fades and rises slightly as it scrolls into view, once.
+ * Pure CSS (scroll-driven animation), so content is never hidden waiting for JavaScript:
+ * browsers without support, and visitors who prefer less motion, simply see it in place.
+ * Uses `translate`, so put hover lifts (which also use translate) on a child element.
+ */
+@utility reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}

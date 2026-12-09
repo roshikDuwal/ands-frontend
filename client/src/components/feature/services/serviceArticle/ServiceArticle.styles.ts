@@ -1,19 +1,24 @@
 /**
- * Typography for long-form service content. Children are plain HTML (p, h3, ul, li, h4),
+ * Layout and typography for service pages. Page content is plain HTML (p, h3, h4, ul, li, strong),
  * styled from here so the pages stay free of repeated class names.
+ * Text is left-aligned and kept to a readable line length (about 70 characters).
  */
 export const serviceArticleStyles = {
-  section: 'mt-[50px] w-full tracking-[1px]',
-  container: [
-    'mx-auto w-4/5 text-center',
-    '[&_p]:mb-4 [&_p]:font-roboto [&_p]:text-[15px] [&_p]:leading-[26px] [&_p]:font-medium',
-    '[&_h3]:mb-2.5 [&_h3]:font-raleway [&_h3]:text-xl [&_h3]:leading-7 [&_h3]:font-semibold',
-    '[&_h4]:my-2.5 [&_h4]:font-raleway [&_h4]:text-lg [&_h4]:leading-7 [&_h4]:font-semibold',
-    // Lists are centred as a block but read left-aligned
-    '[&_ul]:mx-auto [&_ul]:mb-4 [&_ul]:w-fit [&_ul]:max-w-full [&_ul]:list-disc [&_ul]:pl-8 [&_ul]:text-left',
-    '[&_ul]:font-roboto [&_ul]:text-[15px] [&_ul]:leading-[26px] [&_ul]:font-medium',
-    // Nested lists follow their parent item instead of re-centring themselves
-    '[&_ul_ul]:mx-0 [&_ul_ul]:mb-2 [&_ul_ul]:w-auto [&_ul_ul]:pl-6 [&_ul_ul]:list-[circle]',
+  layout: 'page-container grid gap-12 py-12 lg:grid-cols-12 lg:gap-16 lg:py-16',
+  main: 'min-w-0 lg:col-span-8',
+  prose: [
+    'max-w-[70ch] text-ink',
+    '[&_p]:mb-5 [&_p]:font-secondary [&_p]:text-body',
+    // The opening paragraph reads as a summary
+    '[&>p:first-child]:text-lead [&>p:first-child]:text-muted',
+    '[&_strong]:font-semibold',
+    '[&_h3]:mt-12 [&_h3]:mb-4 [&_h3]:font-primary [&_h3]:text-h3',
+    '[&_h4]:mt-5 [&_h4]:mb-1 [&_h4]:font-primary [&_h4]:text-h4 [&_h4]:text-brand-teal',
+    '[&_ul]:mb-5 [&_ul]:space-y-2 [&_ul]:pl-5 [&_ul]:font-secondary [&_ul]:text-body',
+    '[&_ul]:list-[square] [&_li]:pl-1 [&_li]:marker:text-brand-teal',
+    '[&_ul_ul]:mt-2 [&_ul_ul]:mb-3 [&_ul_ul]:list-[circle]',
   ].join(' '),
-  title: 'mb-2 font-raleway text-[30px] leading-7 font-black',
+  aside: 'lg:col-span-4',
+  // Stays in view while reading long pages; clears the sticky header
+  asideInner: 'space-y-10 lg:sticky lg:top-24',
 } as const

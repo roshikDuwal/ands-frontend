@@ -1,31 +1,24 @@
-import { useEffect, useState } from 'react'
+import { useRef } from 'react'
 import { Link } from '@tanstack/react-router'
 import { appConfig } from '@/config/app.config'
-import { MAIN_NAV, SERVICES_NAV } from '@/constants/navigation.constants'
+import { MAIN_NAV } from '@/constants/navigation.constants'
 import { ROUTES } from '@/constants/routes/route.constants'
-import { ChevronDownIcon, CloseIcon, MenuIcon } from '@/icons'
-import { cn } from '@/utils/string/cn'
+import { ClockIcon, CloseIcon, LocationIcon, MailIcon, MenuIcon, PhoneIcon, WhatsAppIcon } from '@/icons'
 import { mobileNavStyles as s } from './Header.styles'
 
+const { contact } = appConfig
+
+/**
+ * Full-height menu for phones and tablets. Built on the native <dialog>, which traps focus,
+ * closes on Escape and returns focus to the menu button, without extra code.
+ * Kept short: the main pages and the quickest ways to get in touch. Individual services are
+ * reached from the Services page, which lists them all.
+ */
 export function MobileNav() {
-  const [isOpen, setIsOpen] = useState(false)
-  const [servicesOpen, setServicesOpen] = useState(false)
-  const [openCategory, setOpenCategory] = useState<string | null>(null)
+  const dialogRef = useRef<HTMLDialogElement>(null)
 
-  const close = () => setIsOpen(false)
-
-  // Escape closes the drawer; the page behind it doesn't scroll while it's open
-  useEffect(() => {
-    if (!isOpen) return
-    const onKeyDown = (event: KeyboardEvent) => event.key === 'Escape' && setIsOpen(false)
-    document.addEventListener('keydown', onKeyDown)
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    return () => {
-      document.removeEventListener('keydown', onKeyDown)
-      document.body.style.overflow = previousOverflow
-    }
-  }, [isOpen])
+  const open = () => dialogRef.current?.showModal()
+  const close = () => dialogRef.current?.close()
 
   return (
     <>
@@ -33,121 +26,84 @@ export function MobileNav() {
         type="button"
         className={s.toggle}
         aria-label="Open menu"
-        aria-expanded={isOpen}
+        aria-haspopup="dialog"
         aria-controls="mobile-nav"
-        onClick={() => setIsOpen(true)}
+        onClick={open}
       >
-        <MenuIcon className={s.toggleIcon} />
+        <MenuIcon className={s.icon} />
       </button>
 
-      <div
-        className={cn(s.backdrop, isOpen ? 'opacity-100' : 'pointer-events-none opacity-0')}
-        onClick={close}
-        aria-hidden
-      />
-
-      <nav
+      <dialog
         id="mobile-nav"
-        aria-label="Main"
-        className={cn(s.drawer, isOpen ? 'translate-x-0' : 'invisible -translate-x-full')}
+        ref={dialogRef}
+        aria-label="Menu"
+        className={s.dialog}
+        // A click on the dimmed backdrop lands on the dialog element itself
+        onClick={(event) => event.target === event.currentTarget && close()}
       >
-        <div className={s.drawerHeader}>
-          <Link to={ROUTES.home} className={s.drawerTitle} onClick={close}>
-            {appConfig.fullName}
-          </Link>
-          <button type="button" className={s.close} aria-label="Close menu" onClick={close}>
-            <CloseIcon className={s.closeIcon} />
-          </button>
+        <div className={s.panel}>
+          <div className={s.top}>
+            <p className={s.title}>{appConfig.brandName}</p>
+            <button type="button" className={s.close} aria-label="Close menu" onClick={close}>
+              <CloseIcon className={s.icon} />
+            </button>
+          </div>
+
+          <nav aria-label="Main" className={s.body}>
+            <ul className={s.mainList}>
+              {MAIN_NAV.map((item) => (
+                <li key={item.label}>
+                  <Link
+                    to={item.to}
+                    className={s.mainLink}
+                    activeOptions={{ exact: item.to === ROUTES.home }}
+                    onClick={close}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className={s.footer}>
+            <div className={s.actions}>
+              <a className={s.action} href={`tel:${contact.primaryPhone}`}>
+                <PhoneIcon className={s.actionIcon} aria-hidden />
+                Call
+              </a>
+              <a
+                className={s.action}
+                href={`https://wa.me/${contact.whatsapp}`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <WhatsAppIcon className={s.actionIcon} aria-hidden />
+                WhatsApp
+              </a>
+              <a className={s.action} href={`mailto:${contact.email}`}>
+                <MailIcon className={s.actionIcon} aria-hidden />
+                Email
+              </a>
+            </div>
+            <div className={s.meta}>
+              <p className={s.metaRow}>
+                <ClockIcon className={s.metaIcon} aria-hidden />
+                {contact.officeHours}
+              </p>
+              <p className={s.metaRow}>
+                <LocationIcon className={s.metaIcon} aria-hidden />
+                <span>
+                  {contact.address} ·{' '}
+                  <a className={s.metaLink} href={contact.directionsUrl} target="_blank" rel="noreferrer">
+                    Directions
+                  </a>
+                </span>
+              </p>
+            </div>
+          </div>
         </div>
-
-        <ul className={s.body}>
-          {MAIN_NAV.map((item) =>
-            item.to === ROUTES.services.root ? (
-              <li key={item.label} className={s.line}>
-                <button
-                  type="button"
-                  className={s.expandButton}
-                  aria-expanded={servicesOpen}
-                  onClick={() => setServicesOpen((open) => !open)}
-                >
-                  {item.label}
-                  <ChevronDownIcon
-                    className={cn('size-5 transition-transform', servicesOpen && 'rotate-180')}
-                  />
-                </button>
-
-                {servicesOpen && (
-                  <ul className={s.subList}>
-                    <li>
-                      <Link to={ROUTES.services.root} className={s.subLink} onClick={close}>
-                        All services
-                      </Link>
-                    </li>
-                    {SERVICES_NAV.map((category) => {
-                      const expanded = openCategory === category.label
-                      return (
-                        <li key={category.label}>
-                          <div className="flex items-center gap-1">
-                            {category.to ? (
-                              <Link to={category.to} className={s.subLink} onClick={close}>
-                                {category.label}
-                              </Link>
-                            ) : (
-                              <span className={s.disabled}>{category.label}</span>
-                            )}
-                            {category.children && (
-                              <button
-                                type="button"
-                                className="text-muted hover:text-black"
-                                aria-label={`${expanded ? 'Hide' : 'Show'} ${category.label} services`}
-                                aria-expanded={expanded}
-                                onClick={() => setOpenCategory(expanded ? null : category.label)}
-                              >
-                                <ChevronDownIcon
-                                  className={cn('size-5 transition-transform', expanded && 'rotate-180')}
-                                />
-                              </button>
-                            )}
-                          </div>
-
-                          {category.children && expanded && (
-                            <ul className={s.subSubList}>
-                              {category.children.map((child) => (
-                                <li key={child.label}>
-                                  {child.to ? (
-                                    <Link to={child.to} className={s.subSubLink} onClick={close}>
-                                      {child.label}
-                                    </Link>
-                                  ) : (
-                                    <span className={s.disabled}>{child.label}</span>
-                                  )}
-                                </li>
-                              ))}
-                            </ul>
-                          )}
-                        </li>
-                      )
-                    })}
-                  </ul>
-                )}
-              </li>
-            ) : (
-              <li key={item.label} className={s.line}>
-                <Link
-                  to={item.to}
-                  className={s.link}
-                  activeOptions={{ exact: item.to === ROUTES.home }}
-                  activeProps={{ className: s.linkActive }}
-                  inactiveProps={{ className: s.linkInactive }}
-                  onClick={close}
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ),
-          )}
-        </ul>
-      </nav>
+      </dialog>
     </>
   )
 }

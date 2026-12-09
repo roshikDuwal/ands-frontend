@@ -1,0 +1,23 @@
+/* Default styles for plain HTML elements, before any utility class is applied */
+@layer base {
+  body {
+    @apply bg-white font-secondary text-body text-ink antialiased;
+  }
+
+  /* Headings always use the primary font; sizes come from the role classes (text-h1…) */
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-primary text-balance;
+  }
+
+  ::selection {
+    @apply bg-brand-teal text-white;
+  }
+}
+
+/* No page scrolling behind an open modal (the mobile menu) */
+html:has(dialog[open]:modal) {
+  overflow: hidden;
+}

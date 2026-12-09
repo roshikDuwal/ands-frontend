@@ -13,13 +13,13 @@ client/
 │   │   ├── images/            Imported in components; hashed at build time
 │   │   └── videos/
 │   ├── components/
-│   │   ├── common/            Generic UI building blocks: button, input, textarea
+│   │   ├── common/            Generic UI building blocks: button, card, input, textarea
 │   │   ├── shared/            App-wide pieces with some behaviour: scrollToTopButton, videoBanner
 │   │   ├── feature/           Components owned by one area of the site
 │   │   │   ├── home/          heroSlider, featureCard, highlightsSlider, teamSection, clientSectorGrid
 │   │   │   ├── services/      serviceCard, serviceOverview, serviceArticle
 │   │   │   └── contact/       contactForm, officeDetails
-│   │   └── layout/            header (desktop + mobile nav), topBar, footer
+│   │   └── layout/            header (utility bar, desktop mega menu, mobile menu), footer
 │   ├── config/                app.config.ts (company details), env.config.ts
 │   ├── constants/
 │   │   ├── api/               API endpoint paths
@@ -27,7 +27,7 @@ client/
 │   │   ├── routes/            ROUTES: every URL in one place
 │   │   └── navigation.constants.ts   Menu and footer link lists
 │   ├── hooks/
-│   │   ├── common/            useScrolledPast, useScrollAnimations
+│   │   ├── common/            useScrolledPast, useHeaderScroll
 │   │   └── contact/           useContactForm
 │   ├── icons/                 Single re-export point for every icon
 │   ├── layout/mainLayout/     Header + page + footer shell
@@ -37,7 +37,7 @@ client/
 │   ├── services/
 │   │   ├── core/apiClient.ts  fetch wrapper
 │   │   └── contact/           contact.service.ts
-│   ├── styles/                global.css (Tailwind + theme tokens), animations.css
+│   ├── styles/                global.css (entry), base.css, vendor.css, theme/ (colors, typography, motion tokens)
 │   ├── utils/string/cn.ts     Class-name joiner
 │   ├── validation/contact/    Contact-form rules
 │   ├── router.tsx             Router factory used by TanStack Start

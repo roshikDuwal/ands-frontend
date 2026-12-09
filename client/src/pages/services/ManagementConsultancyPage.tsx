@@ -3,7 +3,7 @@ import { MANAGEMENT_CONSULTANCY_SERVICES } from '@/constants/content/services.co
 
 export function ManagementConsultancyPage() {
   return (
-    <ServiceOverview title="Management consultancy" services={MANAGEMENT_CONSULTANCY_SERVICES}>
+    <ServiceOverview title="Management Consultancy" services={MANAGEMENT_CONSULTANCY_SERVICES}>
       <p>
         <strong>Management consulting</strong> is the practice of helping organizations to improve their
         performance, primarily through the analysis of existing organizational problems and development of

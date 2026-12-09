@@ -3,7 +3,7 @@ import { CORPORATE_FINANCE_SERVICES } from '@/constants/content/services.constan
 
 export function CorporateFinancePage() {
   return (
-    <ServiceOverview title="Corporate finance" services={CORPORATE_FINANCE_SERVICES}>
+    <ServiceOverview title="Corporate Finance" services={CORPORATE_FINANCE_SERVICES}>
       <p>
         There are very few advisers who can provide the full spectrum of corporate finance advice to
         middle-market businesses both public and private – PP Pradhan &amp; Co’s Corporate Finance team can.

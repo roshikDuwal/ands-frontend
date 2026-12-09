@@ -7,14 +7,14 @@ import { NotFoundPage } from '@/pages/error/NotFoundPage'
 import appCss from '@/styles/global.css?url'
 
 const GOOGLE_FONTS_URL =
-  'https://fonts.googleapis.com/css2?family=Dosis:wght@700&family=Raleway:wght@400;500;600;700;800;900&family=Roboto:wght@400;500;700;900&display=swap'
+  'https://fonts.googleapis.com/css2?family=Inter:wght@400..600&family=Montserrat:wght@500..800&display=swap'
 
 export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { name: 'theme-color', content: '#000000' },
+      { name: 'theme-color', content: '#1b5e6b' },
       { name: 'description', content: appConfig.description },
       { name: 'keywords', content: appConfig.keywords },
       { title: appConfig.name },

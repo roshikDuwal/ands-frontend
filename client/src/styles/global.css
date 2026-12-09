@@ -1,46 +1,13 @@
+/*
+ * Entry stylesheet. Import order matters:
+ * Tailwind first, then design tokens, then base element styles and project utilities.
+ */
 @import 'tailwindcss' source('../');
-/* Third-party CSS goes in the components layer so Tailwind utilities can override it */
-@import 'swiper/css' layer(components);
-@import 'swiper/css/pagination' layer(components);
-@import 'aos/dist/aos.css' layer(components);
-@import './animations.css';
 
-/* Design tokens: usable as Tailwind utilities, e.g. `text-brand-red`, `font-raleway` */
-@theme {
-  --font-raleway: 'Raleway', ui-sans-serif, system-ui, sans-serif;
-  --font-roboto: 'Roboto', ui-sans-serif, system-ui, sans-serif;
-  --font-dosis: 'Dosis', ui-sans-serif, system-ui, sans-serif;
+/* Design tokens: usable as Tailwind utilities, e.g. `font-primary`, `text-h2`, `text-brand-teal` */
+@import './theme/colors.css';
+@import './theme/typography.css';
+@import './theme/motion.css';
 
-  --color-ink: #212529;
-  --color-brand-red: #dc152a;
-  --color-brand-purple: #31096e;
-  --color-brand-blue: #3d86fa;
-  --color-brand-orange: #eb5e34;
-  --color-cta: #458fea;
-  --color-link: #3072dc;
-  --color-muted: #73738c;
-  --color-muted-dark: #757373;
-  --color-topbar-from: #a6c0fe;
-  --color-topbar-to: #f68084;
-  --color-footer: #333940;
-  --color-footer-muted: #869fb2;
-  --color-panel: #f8f6f6;
-  --color-panel-warm: #faf8f7;
-  --color-drawer: #f3f3f3;
-
-  --animate-caption-x: caption-x 2s ease-in-out;
-  --animate-caption-y: caption-y 4s ease-in-out;
-  --animate-float-up: float-up 1.2s linear infinite alternate;
-  --animate-bob: bob 1.2s linear infinite alternate-reverse;
-}
-
-@layer base {
-  body {
-    @apply bg-white leading-normal text-ink antialiased;
-  }
-}
-
-/* Swiper pagination bullets sit inside the slide padding on the home page */
-.swiper-pagination-bullet-active {
-  background: var(--color-brand-purple);
-}
+@import './base.css';
+@import './utilities.css';

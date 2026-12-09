@@ -2,15 +2,14 @@
 
 ## Stack
 
-| Concern   | Choice                                                               |
-| --------- | -------------------------------------------------------------------- |
-| Framework | React 19 + TanStack Start (file-based routing via TanStack Router)   |
-| Language  | TypeScript (strict)                                                  |
-| Styling   | Tailwind CSS v4; design tokens in `src/styles/global.css` (`@theme`) |
-| Build     | Vite, with Nitro producing a Node server                             |
-| Animation | Swiper (carousels), AOS (scroll-in animations)                       |
-| Feedback  | react-toastify                                                       |
-| Testing   | Vitest + Testing Library (unit)                                      |
+| Concern   | Choice                                                                           |
+| --------- | -------------------------------------------------------------------------------- |
+| Framework | React 19 + TanStack Start (file-based routing via TanStack Router)               |
+| Language  | TypeScript (strict)                                                              |
+| Styling   | Tailwind CSS v4; design tokens in `src/styles/theme/` (`@theme`)                 |
+| Build     | Vite, with Nitro producing a Node server                                         |
+| Animation | CSS only: transitions and scroll-driven `reveal` (`src/styles/theme/motion.css`) |
+| Testing   | Vitest + Testing Library (unit)                                                  |
 
 ## Rendering
 
@@ -30,8 +29,8 @@ Each route's code is loaded on demand. Hovering or focusing a link preloads the 
 ## Contact form data flow
 
 ```
-ContactForm ─▶ useContactForm ─▶ validateContactForm ─(valid)─▶ sendContactMessage ─▶ apiClient.postJson
-   (UI)          (state, toasts)       (validation/)                  (services/)          fetch(VITE_API_BASE_URL + /register)
+ContactForm ─▶ useContactForm ─▶ validateContactFields ─(valid)─▶ sendContactMessage ─▶ apiClient.postJson
+   (UI)       (state, inline errors)     (validation/)                  (services/)          fetch(VITE_API_BASE_URL + /register)
 ```
 
 The Express server at the repo root (`server.js` / `router.js`) receives the POST and emails
@@ -43,8 +42,9 @@ it. The browser calls it directly; Express allows cross-origin requests (`cors()
 | `.env.development` | `http://localhost:8006`               |
 | `.env.production`  | Must be set to the deployed API's URL |
 
-## Scroll animations and hydration
+## Scroll animations
 
-AOS changes `class` attributes on `[data-aos]` elements. If that happened before a page hydrated,
-React would report a hydration mismatch. So each page that uses animations calls
-`useScrollAnimations()` itself. A page's effects run only after that page has hydrated.
+Sections fade in as they scroll into view with the `reveal` utility: a CSS scroll-driven
+animation, so no JavaScript runs and server-rendered HTML is never changed before hydration.
+Browsers without support, and visitors who ask for reduced motion, see the content in place.
+Rules for all motion are at the top of `src/styles/theme/motion.css`.

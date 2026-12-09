@@ -1,1 +1,1 @@
-export { ServiceArticle } from './ServiceArticle'
+export { ContactNextStep, ServiceArticle } from './ServiceArticle'
