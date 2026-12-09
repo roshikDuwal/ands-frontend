@@ -1,0 +1,37 @@
+/* Hero caption entrance: headline slides in from the right, sub-line rises from below */
+@keyframes caption-x {
+  from {
+    opacity: 0;
+    transform: translateX(500px);
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes caption-y {
+  from {
+    opacity: 0;
+    transform: translateY(500px);
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Social icons in the top bar */
+@keyframes float-up {
+  to {
+    transform: translateY(-3px);
+  }
+}
+
+/* Scroll-to-top button */
+@keyframes bob {
+  from {
+    transform: translateY(-0.5rem);
+  }
+  to {
+    transform: translateY(0);
+  }
+}

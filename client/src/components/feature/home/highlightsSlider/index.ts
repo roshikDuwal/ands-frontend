@@ -1,0 +1,1 @@
+export { HighlightsSlider } from './HighlightsSlider'

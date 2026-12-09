@@ -1,0 +1,1 @@
+export { ServiceArticle } from './ServiceArticle'
