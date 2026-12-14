@@ -1,26 +1,28 @@
 import { typography } from '@/components/common/typography/Typography.styles'
 
 export const footerStyles = {
-  footer: 'w-full bg-brand-teal-dark text-white',
-  inner: 'page-container grid gap-12 py-14 lg:grid-cols-12 lg:gap-8 lg:py-16',
+  footer: 'w-full bg-ink text-white',
+  // Three equal columns on large screens: brand and contact, Services, Company
+  inner: 'page-container grid gap-12 py-14 lg:grid-cols-3 lg:gap-8 lg:py-16',
 
   // Brand and contact come first: on a phone, how to reach the firm matters more than the sitemap
-  brand: 'lg:col-span-4',
+  brand: 'lg:col-span-1',
   wordmark:
     'inline-flex flex-col rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white',
   wordmarkName: `${typography.h2} lowercase text-white`,
-  wordmarkSub: `${typography.eyebrow} text-brand-teal-light`,
+  wordmarkSub: `${typography.eyebrow} text-brand-mint`,
   tagline: `mt-4 max-w-sm ${typography.body} text-white/75`,
   contactList: `mt-6 space-y-3 ${typography.small}`,
   contactItem: 'flex items-start gap-3',
-  contactIcon: 'mt-0.5 size-5 shrink-0 text-brand-teal-light',
+  contactIcon: 'mt-0.5 size-5 shrink-0 text-brand-mint',
   contactLink: 'text-white/90 underline-offset-4 transition-colors hover:text-white hover:underline',
   contactText: 'text-white/75',
 
-  // Two link columns side by side on phones; on large screens each takes its own grid column
-  linkColumns: 'grid grid-cols-2 gap-8 lg:col-span-5 lg:grid-cols-[3fr_2fr]',
+  // Two link columns side by side on phones; on large screens they fill the last two grid columns
+  linkColumns: 'grid grid-cols-2 gap-8 lg:col-span-2',
+  // Used by the hidden Resources column
   resources: 'lg:col-span-3',
-  heading: `mb-4 ${typography.eyebrow} text-brand-teal-light`,
+  heading: `mb-4 ${typography.eyebrow} text-white/50`,
   group: 'mt-6 first-of-type:mt-0',
   subheading: `mb-3 ${typography.caption} font-semibold text-white/60`,
   list: 'space-y-3',

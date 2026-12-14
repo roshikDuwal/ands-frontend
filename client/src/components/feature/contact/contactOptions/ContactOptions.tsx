@@ -60,13 +60,13 @@ export function ContactOptions() {
             {...(external && { target: '_blank', rel: 'noreferrer' })}
             className={`group flex h-full flex-col ${cardStyles({ padding: 'sm', hover: 'lift' })}`}
           >
-            <span className="grid size-11 place-items-center rounded-xl bg-brand-teal-light text-brand-teal transition-colors group-hover:bg-brand-teal group-hover:text-white sm:size-12">
+            <span className="grid size-11 place-items-center rounded-lg border border-line text-brand-teal transition-colors group-hover:border-brand-teal group-hover:bg-brand-teal group-hover:text-white">
               <Icon className="size-6" aria-hidden />
             </span>
             <span className={`mt-4 ${typography.h4} text-ink`}>{title}</span>
             <span className={`mt-1 ${typography.small} break-words text-muted`}>{detail}</span>
             <span
-              className={`mt-auto inline-flex items-center gap-1.5 pt-4 ${typography.label} text-brand-teal`}
+              className={`mt-auto inline-flex items-center gap-1.5 pt-4 ${typography.label} text-ink group-hover:text-brand-teal`}
             >
               {action}
               <ArrowRightIcon

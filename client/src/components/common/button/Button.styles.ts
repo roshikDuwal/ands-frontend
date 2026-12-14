@@ -13,19 +13,20 @@ const ringOnLight = 'focus-visible:outline-brand-teal'
 /** Focus ring that shows on dark brand panels */
 const ringOnDark = 'focus-visible:outline-white'
 
-const solid = `border border-brand-teal bg-brand-teal text-white hover:border-brand-teal-dark hover:bg-brand-teal-dark ${ringOnLight}`
+/** Dark, quiet main action; turns brand teal on hover */
+const solid = `border border-ink bg-ink text-white hover:border-brand-teal hover:bg-brand-teal ${ringOnLight}`
 
 const variants: Record<ButtonVariant, string> = {
   /** Main call to action */
-  primary: `${solid} rounded-md px-7 py-3.5`,
+  primary: `${solid} rounded-full px-6 py-3.5`,
   /** Second choice next to a primary button */
-  secondary: `rounded-md border border-brand-teal/40 bg-white px-7 py-3.5 text-brand-teal hover:border-brand-teal hover:bg-brand-teal-light ${ringOnLight}`,
+  secondary: `rounded-full border border-ink/15 bg-white px-6 py-3.5 text-ink hover:border-ink/40 hover:bg-panel ${ringOnLight}`,
   /** Smaller button for the header and forms */
-  compact: `${solid} rounded-md px-5 py-2.5`,
+  compact: `${solid} rounded-full px-5 py-2.5`,
   /** Main call to action on a dark brand panel */
-  inverse: `rounded-md border border-white bg-white px-7 py-3.5 text-brand-teal-dark hover:bg-brand-teal-light ${ringOnDark}`,
+  inverse: `rounded-full border border-white bg-white px-6 py-3.5 text-ink hover:border-brand-mint hover:bg-brand-mint ${ringOnDark}`,
   /** Second choice on a dark brand panel */
-  inverseOutline: `rounded-md border border-white/40 px-7 py-3.5 text-white hover:border-white hover:bg-white/10 ${ringOnDark}`,
+  inverseOutline: `rounded-full border border-white/30 px-6 py-3.5 text-white hover:border-white hover:bg-white/10 ${ringOnDark}`,
 }
 
 export const buttonStyles = (variant: ButtonVariant = 'primary') => `${base} ${variants[variant]}`

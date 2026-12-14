@@ -5,11 +5,15 @@ import { ROUTES } from '@/constants/routes/route.constants'
 
 export function NotFoundPage() {
   return (
-    <section className="flex flex-col items-center gap-8 px-4 py-20">
+    <section className="page-container flex flex-col items-center gap-10 section-y">
       <SectionHeading
         level={1}
         eyebrow="Error 404"
-        title="Page not found"
+        title={
+          <>
+            Page <em>not found.</em>
+          </>
+        }
         lead="The page you’re looking for doesn’t exist or has moved."
       />
       <Link to={ROUTES.home} className={buttonStyles('primary')}>

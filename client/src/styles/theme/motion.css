@@ -7,6 +7,28 @@
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 
   --animate-fade-in: fade-in 200ms var(--ease-out-soft);
+  /* Page-load entrance for hero content; stagger with [animation-delay:…] */
+  --animate-rise: rise 900ms var(--ease-out-soft) both;
+  /* Client logo strip; slow and linear so names can be read as they pass */
+  --animate-marquee: marquee 40s linear infinite;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 1.25rem;
+  }
+}
+
+/*
+ * Client logo strip: the track holds the logos twice, so moving it by half its width loops seamlessly.
+ * The one exception to "never loop forever": it pauses on hover and focus,
+ * and does not move at all for visitors who prefer less motion.
+ */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 /* Small elements appearing, e.g. the back-to-top button */
@@ -28,7 +50,7 @@
     @supports (animation-timeline: view()) {
       animation: reveal linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 70%;
+      animation-range: entry 0% entry 60%;
     }
   }
 }
@@ -36,7 +58,7 @@
 @keyframes reveal {
   from {
     opacity: 0;
-    translate: 0 1.5rem;
+    translate: 0 2rem;
   }
   to {
     opacity: 1;

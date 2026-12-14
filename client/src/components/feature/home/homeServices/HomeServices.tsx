@@ -4,7 +4,6 @@ import { SectionHeading, typography } from '@/components/common/typography'
 import { SERVICES_NAV } from '@/constants/navigation.constants'
 import { ROUTES } from '@/constants/routes/route.constants'
 import { ArrowRightIcon } from '@/icons'
-import { cn } from '@/utils/string/cn'
 
 /** Service categories that have a page */
 const CATEGORIES = SERVICES_NAV.filter((category) => category.to)
@@ -17,13 +16,17 @@ export function HomeServices() {
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
             align="left"
-            eyebrow="What we do"
-            title="Services built around your business"
+            // eyebrow="What we do"
+            title={
+              <>
+                Services built around <em>your business.</em>
+              </>
+            }
             lead="From keeping your books in order to advising on your next big decision."
           />
           <Link
             to={ROUTES.services.root}
-            className={`group inline-flex shrink-0 items-center gap-2 ${typography.label} text-brand-teal`}
+            className={`group inline-flex shrink-0 items-center gap-2 ${typography.label} text-ink hover:text-brand-teal`}
           >
             View all services
             <ArrowRightIcon
@@ -33,29 +36,27 @@ export function HomeServices() {
           </Link>
         </div>
 
-        {/* The first category (Tax & Compliance, the firm's core work) gets a double-width card */}
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-          {CATEGORIES.map(({ label, to, description, icon: Icon, children }, index) => (
-            <li key={label} className={cn('reveal', index === 0 && 'sm:col-span-2')}>
-              <Link to={to} className={`group flex h-full flex-col ${cardStyles({ hover: 'lift' })}`}>
+        {/* One equal card per category, all in one row from tablet width up */}
+        <ul className="mt-14 grid gap-4 md:grid-cols-3 lg:mt-16 lg:gap-6">
+          {CATEGORIES.map(({ label, to, description, icon: Icon, children }) => (
+            <li key={label} className="reveal">
+              <Link
+                to={to}
+                className={`group flex h-full flex-col ${cardStyles({ hover: 'lift', padding: 'lg' })}`}
+              >
                 {Icon && (
-                  <span className="grid size-12 place-items-center rounded-xl bg-brand-teal-light text-brand-teal transition-colors duration-300 group-hover:bg-brand-teal group-hover:text-white">
+                  <span className="grid size-11 place-items-center rounded-lg border border-line text-brand-teal transition-colors duration-300 group-hover:border-brand-teal group-hover:bg-brand-teal group-hover:text-white">
                     <Icon className="size-6" aria-hidden />
                   </span>
                 )}
-                <h3 className={`mt-5 ${typography.h3} text-ink`}>{label}</h3>
+                <h3 className={`mt-8 ${typography.h3} text-ink`}>{label}</h3>
                 <p className={`mt-2 ${typography.small} text-muted`}>{description}</p>
 
                 {children && (
-                  <ul
-                    className={cn(
-                      `mt-4 grid gap-1.5 ${typography.small} text-ink`,
-                      index === 0 && 'sm:grid-cols-2 sm:gap-x-6',
-                    )}
-                  >
+                  <ul className={`mt-4 grid gap-1.5 ${typography.small} text-ink`}>
                     {children.map((child) => (
                       <li key={child.label} className="flex gap-2">
-                        <span className="mt-2 size-1.5 shrink-0 rounded-full bg-brand-teal" aria-hidden />
+                        <span className="mt-[0.7em] h-px w-3 shrink-0 bg-brand-teal" aria-hidden />
                         {child.label}
                       </li>
                     ))}
@@ -63,7 +64,7 @@ export function HomeServices() {
                 )}
 
                 <span
-                  className={`mt-auto inline-flex items-center gap-2 pt-6 ${typography.label} text-brand-teal`}
+                  className={`mt-auto inline-flex items-center gap-2 pt-8 ${typography.label} text-ink group-hover:text-brand-teal`}
                 >
                   Learn more
                   <ArrowRightIcon

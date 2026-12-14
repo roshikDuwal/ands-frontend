@@ -1,16 +1,21 @@
-/* Colour tokens: `text-brand-teal`, `bg-panel`, `border-muted`… */
+/* Colour tokens: `text-brand-teal`, `bg-panel`, `border-line`… */
 @theme {
-  /* From the logo: teal of "CONSULTING GROUP", near-black of the mark */
-  --color-ink: #1a2326;
+  /* Near-black with a hint of the brand teal, and a soft grey for secondary text */
+  --color-ink: #0c1a1c;
+  --color-muted: #4b5658;
+
+  /* Brand teal from the logo: used sparingly, for accents and links */
   --color-brand-teal: #1b5e6b;
-  --color-brand-teal-dark: #134751;
-  --color-brand-teal-light: #e9f2f3;
-  --color-muted: #5b6970;
+  --color-brand-teal-dark: #0d3238;
+  --color-brand-teal-light: #e8f1f0;
+  /* Soft mint for accents on dark panels */
+  --color-brand-mint: #b4ddd4;
 
   /* Form errors only: red is not a brand colour */
   --color-danger: #b42318;
 
-  /* Surfaces */
-  --color-panel: #f4f7f8;
-  --color-panel-warm: #faf8f7;
+  /* Surfaces and hairlines */
+  --color-panel: #f2f4f3;
+  --color-panel-warm: #f7f6f3;
+  --color-line: #e2e7e6;
 }

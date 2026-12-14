@@ -6,7 +6,8 @@ import { ComplianceCheckButton } from '@/components/shared/complianceCheckButton
 import { CALL_US, COMPLIANCE_CHECK } from '@/constants/content/cta.constants'
 
 interface NextStepProps {
-  title: string
+  /** Wrap one phrase in <em> for the serif-italic accent */
+  title: ReactNode
   description?: ReactNode
   /**
    * Send the visitor to another page instead, e.g. About → Services.
@@ -21,17 +22,19 @@ interface NextStepProps {
  */
 export function NextStep({ title, description, link }: NextStepProps) {
   return (
-    <section className="bg-brand-teal-light section-y">
+    <section className="border-t border-line bg-panel section-y">
       <div className="page-container flex reveal flex-col items-center">
-        <SectionHeading eyebrow="Next step" title={title} lead={description} />
+        <SectionHeading 
+        // eyebrow="Next step" 
+        title={title} lead={description} />
 
         {link ? (
-          <Link to={link.to} className={`${buttonStyles('primary')} mt-8 w-full sm:w-auto`}>
+          <Link to={link.to} className={`${buttonStyles('primary')} mt-10 w-full sm:w-auto`}>
             {link.label}
           </Link>
         ) : (
           <>
-            <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+            <div className="mt-10 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
               <ComplianceCheckButton />
               <a href={CALL_US.href} className={buttonStyles('secondary')}>
                 {CALL_US.label}

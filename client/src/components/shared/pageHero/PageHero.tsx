@@ -5,7 +5,8 @@ import { Breadcrumbs, type Crumb } from '@/components/shared/breadcrumbs'
 interface PageHeroProps {
   breadcrumbs: Crumb[]
   eyebrow?: string
-  title: string
+  /** Wrap one phrase in <em> for the serif-italic accent */
+  title: ReactNode
   lead?: ReactNode
   /** Extra content under the heading, e.g. buttons */
   children?: ReactNode
@@ -17,18 +18,20 @@ interface PageHeroProps {
  */
 export function PageHero({ breadcrumbs, eyebrow, title, lead, children }: PageHeroProps) {
   return (
-    <section className="border-b border-ink/10 bg-panel">
-      <div className="page-container pt-6 pb-12 lg:pt-8 lg:pb-16">
+    <section className="border-b border-line">
+      <div className="page-container pt-2 pb-4 lg:pt-4 lg:pb-6">
         <Breadcrumbs items={breadcrumbs} />
         <SectionHeading
           level={1}
           align="left"
-          eyebrow={eyebrow}
+          // eyebrow={eyebrow}
           title={title}
           lead={lead}
-          className="mt-8 max-w-3xl lg:mt-12"
+          className="mt-4 max-w-4xl motion-safe:animate-rise lg:mt-6"
         />
-        {children && <div className="mt-8">{children}</div>}
+        {children && (
+          <div className="mt-10 motion-safe:animate-rise motion-safe:[animation-delay:120ms]">{children}</div>
+        )}
       </div>
     </section>
   )

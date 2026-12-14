@@ -5,31 +5,31 @@ import { FILING_RESCUE } from '@/constants/content/home.constants'
 import { CheckIcon, LockIcon, WhatsAppIcon } from '@/icons'
 
 /**
- * Straight after the hero, for visitors held back by late filings or messy records:
+ * The closing call to action on the home page, for visitors held back by late filings or messy records:
  * name the problem, promise confidentiality, and offer the same free check.
  */
 export function FilingRescue() {
   return (
-    <section className="pb-16 lg:pb-24" aria-labelledby="filing-rescue-title">
+    <section className="pb-20 lg:pb-32" aria-labelledby="filing-rescue-title">
       <div className="page-container">
-        <div className="grid reveal gap-10 rounded-2xl bg-brand-teal-dark p-6 text-white sm:p-10 lg:grid-cols-2 lg:gap-16 lg:p-14">
+        <div className="grid reveal gap-10 rounded-xl bg-brand-teal-dark p-6 text-white sm:p-10 lg:grid-cols-2 lg:gap-20 lg:p-16">
           <div>
-            <p className={`flex items-center gap-2 ${typography.eyebrow} text-brand-teal-light`}>
+            <p className={`flex items-center gap-2 ${typography.eyebrow} text-brand-mint`}>
               <LockIcon className="size-4" aria-hidden />
               {FILING_RESCUE.eyebrow}
             </p>
             <h2 id="filing-rescue-title" className={`mt-3 ${typography.h2} text-balance text-white`}>
               {FILING_RESCUE.title}
             </h2>
-            <p className={`mt-4 ${typography.lead} text-white/80`}>{FILING_RESCUE.lead}</p>
+            <p className={`mt-5 ${typography.lead} text-white/70`}>{FILING_RESCUE.lead}</p>
           </div>
 
           <div className="flex flex-col justify-center">
-            <p className={`${typography.label} text-brand-teal-light`}>We regularly help with</p>
+            <p className={`${typography.label} text-white/50`}>We regularly help with</p>
             <ul className="mt-4 space-y-3">
               {FILING_RESCUE.problems.map((problem) => (
                 <li key={problem} className={`flex gap-3 ${typography.body} text-white`}>
-                  <CheckIcon className="mt-0.5 size-6 shrink-0 text-brand-teal-light" aria-hidden />
+                  <CheckIcon className="mt-0.5 size-6 shrink-0 text-brand-mint" aria-hidden />
                   {problem}
                 </li>
               ))}

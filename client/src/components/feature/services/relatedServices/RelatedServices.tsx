@@ -5,8 +5,8 @@ import { SERVICES_NAV, type NavLinkItem } from '@/constants/navigation.constants
 import { ArrowRightIcon } from '@/icons'
 
 const link = [
-  `group flex min-h-11 items-center justify-between gap-3 border-b border-ink/10 py-2 ${typography.small} text-ink transition-colors`,
-  'hover:text-brand-teal aria-[current=page]:font-semibold aria-[current=page]:text-brand-teal',
+  `group flex min-h-11 items-center justify-between gap-3 border-b border-line py-2 ${typography.small} text-ink transition-colors`,
+  'hover:text-brand-teal aria-[current=page]:font-medium aria-[current=page]:text-brand-teal',
 ].join(' ')
 const arrow =
   'size-4 shrink-0 text-brand-teal opacity-0 transition-[opacity,translate] duration-200 group-hover:translate-x-1 group-hover:opacity-100 motion-reduce:transition-none'
@@ -57,8 +57,8 @@ export function RelatedServices({ category }: { category?: NavLinkItem }) {
 function LinkGroup({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div>
-      <p className={`mb-2 ${typography.eyebrow} text-brand-teal`}>{title}</p>
-      <ul className="border-t border-ink/10">{children}</ul>
+      <p className={`mb-3 ${typography.eyebrow} text-muted`}>{title}</p>
+      <ul className="border-t border-line">{children}</ul>
     </div>
   )
 }

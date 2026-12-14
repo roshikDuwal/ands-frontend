@@ -6,7 +6,7 @@ export const appConfig = {
   keywords:
     'ands nepal, ands consulting group, accounting firm nepal, bookkeeping nepal, vat filing nepal, tds, ssf, ocr filing, company registration nepal, tax consultant lalitpur, audit nepal',
   brandName: 'ANDS Consulting Group',
-  tagline: 'One team for your accounts, tax and compliance. You know the fee before we start.',
+  tagline: 'One team for your accounts, tax and compliance.',
   /** Shown next to the brand name, e.g. in the home hero */
   location: 'Lalitpur, Nepal',
   copyrightYear: 2022,

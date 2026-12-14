@@ -35,24 +35,31 @@ export function SectionHeading({
   return (
     <div
       className={cn(
-        'flex flex-col gap-3',
+        'flex flex-col gap-5',
         align === 'center' ? 'items-center text-center' : 'items-start',
         className,
       )}
       {...props}
     >
-      {eyebrow && (
-        <p className={cn(typography.eyebrow, inverse ? 'text-brand-teal-light' : 'text-brand-teal')}>
+      {/* {eyebrow && (
+        <p
+          className={cn(
+            typography.eyebrow,
+            'inline-flex items-center gap-2',
+            inverse ? 'text-brand-mint' : 'text-brand-teal',
+          )}
+        >
+          <span className="size-1.5 rounded-full bg-current" aria-hidden />
           {eyebrow}
         </p>
-      )}
+      )} */}
       <Heading
         className={cn(level === 1 ? typography.h1 : typography.h2, inverse ? 'text-white' : 'text-ink')}
       >
         {title}
       </Heading>
       {lead && (
-        <p className={cn(typography.lead, 'max-w-prose', inverse ? 'text-white/90' : 'text-muted')}>{lead}</p>
+        <p className={cn(typography.lead, 'max-w-prose', inverse ? 'text-white/75' : 'text-muted')}>{lead}</p>
       )}
     </div>
   )

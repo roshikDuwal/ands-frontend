@@ -4,15 +4,16 @@ import { appConfig } from '@/config/app.config'
 import { COMPLIANCE_CHECK } from '@/constants/content/cta.constants'
 import {
   FOOTER_COMPANY_NAV,
-  FOOTER_OFFICIAL_LINKS,
-  FOOTER_TOOL_LINKS,
+  // Resources column is hidden for now (see the comment in Footer below)
+  // FOOTER_OFFICIAL_LINKS,
+  // FOOTER_TOOL_LINKS,
   SERVICES_NAV,
-  type ExternalLink,
+  // type ExternalLink,
 } from '@/constants/navigation.constants'
 import { ROUTES } from '@/constants/routes/route.constants'
 import {
   ClockIcon,
-  ExternalIcon,
+  // ExternalIcon,
   FacebookIcon,
   InstagramIcon,
   LocationIcon,
@@ -98,11 +99,14 @@ export function Footer() {
           </nav>
         </div>
 
+        {/* Resources column hidden for now. To bring it back, uncomment this, ExternalLinkGroup and
+            its imports, and switch footerStyles.inner, brand and linkColumns back to the 12-column layout.
         <section className={s.resources} aria-label="Resources">
           <h2 className={s.heading}>Resources</h2>
           <ExternalLinkGroup title="Official sites" links={FOOTER_OFFICIAL_LINKS} />
           <ExternalLinkGroup title="Handy tools" links={FOOTER_TOOL_LINKS} />
         </section>
+        */}
       </div>
 
       <div className={s.bottom}>
@@ -148,6 +152,7 @@ function ContactItem({ icon, children }: { icon: ReactNode; children: ReactNode 
   )
 }
 
+/* Hidden with the Resources column
 function ExternalLinkGroup({ title, links }: { title: string; links: ExternalLink[] }) {
   return (
     <div className={s.group}>
@@ -166,3 +171,4 @@ function ExternalLinkGroup({ title, links }: { title: string; links: ExternalLin
     </div>
   )
 }
+*/

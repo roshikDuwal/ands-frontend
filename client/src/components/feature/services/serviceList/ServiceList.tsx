@@ -3,7 +3,7 @@ import { typography } from '@/components/common/typography'
 import type { ServiceSummary } from '@/model/services/service.model'
 import { ArrowRightIcon } from '@/icons'
 
-const row = 'flex items-start justify-between gap-6 py-6'
+const row = 'flex items-start justify-between gap-6 py-7'
 
 /**
  * The services in a category as a ruled list. Rows with a page are links: the whole row is the
@@ -11,7 +11,7 @@ const row = 'flex items-start justify-between gap-6 py-6'
  */
 export function ServiceList({ services }: { services: ServiceSummary[] }) {
   return (
-    <ul className="divide-y divide-ink/10 border-y border-ink/10">
+    <ul className="divide-y divide-line border-y border-line">
       {services.map((service) => (
         <li key={service.title} className="reveal">
           {service.to ? (
@@ -20,7 +20,7 @@ export function ServiceList({ services }: { services: ServiceSummary[] }) {
               className={`group ${row} -mx-4 rounded-xl px-4 transition-colors hover:bg-panel focus-visible:outline-2 focus-visible:outline-brand-teal motion-reduce:transition-none`}
             >
               <Summary service={service} />
-              <span className="mt-1 grid size-10 shrink-0 place-items-center rounded-full border border-brand-teal/30 text-brand-teal transition-colors group-hover:border-brand-teal group-hover:bg-brand-teal group-hover:text-white">
+              <span className="mt-1 grid size-10 shrink-0 place-items-center rounded-full border border-line text-ink transition-colors group-hover:border-ink group-hover:bg-ink group-hover:text-white">
                 <ArrowRightIcon
                   className="size-5 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none"
                   aria-hidden

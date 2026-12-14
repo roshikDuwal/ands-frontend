@@ -6,7 +6,7 @@ const motion = 'duration-300 ease-out-soft motion-reduce:transition-none'
 export const headerStyles = {
   header: `sticky top-0 z-40 w-full border-b bg-white/95 backdrop-blur-md transition-[translate,box-shadow,border-color] ${motion} focus-within:translate-y-0`,
   headerTop: 'border-transparent',
-  headerScrolled: 'border-ink/10 shadow-[0_10px_30px_-20px_rgb(0_0_0/0.35)]',
+  headerScrolled: 'border-line',
   headerHidden: '-translate-y-full',
 
   row: `page-container flex h-16 items-center justify-between gap-6 transition-[height] ${motion}`,
@@ -28,7 +28,7 @@ export const headerStyles = {
 
 /** Contact strip above the header on large screens */
 export const utilityBarStyles = {
-  bar: `hidden bg-brand-teal-dark text-white lg:block`,
+  bar: `hidden bg-ink text-white lg:block`,
   inner: `page-container flex items-center justify-between gap-6 py-2 ${typography.caption}`,
   group: 'flex items-center gap-6',
   item: 'flex items-center gap-1.5 text-white/80',
@@ -43,9 +43,9 @@ export const utilityBarStyles = {
  * TanStack Router marks the current page's link with aria-current="page"; the Services button uses data-active.
  */
 const navLink = [
-  `relative flex items-center gap-1 py-2 ${typography.label} text-ink transition-colors hover:text-brand-teal`,
-  'aria-[current=page]:text-brand-teal data-active:text-brand-teal',
-  'after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-brand-teal',
+  `relative flex items-center gap-1 py-2 ${typography.label} text-ink/70 transition-colors hover:text-ink`,
+  'aria-[current=page]:text-ink data-active:text-ink',
+  'after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-ink',
   'after:transition-transform after:duration-300 after:ease-out-soft motion-reduce:after:transition-none',
   'hover:after:scale-x-100 aria-[current=page]:after:scale-x-100 data-active:after:scale-x-100',
 ].join(' ')
@@ -58,19 +58,19 @@ export const desktopNavStyles = {
   chevronOpen: 'rotate-180',
 
   // Mega menu: one column per service category, so every service is one click away
-  panel: `absolute inset-x-0 top-full border-t border-ink/10 bg-white shadow-[0_30px_40px_-30px_rgb(0_0_0/0.35)] transition-[opacity,translate,visibility] ${motion}`,
+  panel: `absolute inset-x-0 top-full border-t border-b border-line bg-white transition-[opacity,translate,visibility] ${motion}`,
   panelOpen: 'visible translate-y-0 opacity-100',
   panelClosed: 'invisible -translate-y-2 opacity-0',
   panelInner: 'page-container grid grid-cols-[minmax(0,1fr)_minmax(0,3fr)] gap-12 py-10',
-  intro: 'flex flex-col items-start gap-3 border-r border-ink/10 pr-10',
-  introTitle: `${typography.h3} text-ink`,
+  intro: 'flex flex-col items-start gap-3 border-r border-line pr-10',
+  introTitle: `${typography.h4} text-ink`,
   allLink: `group mt-2 inline-flex items-center gap-2 ${typography.label} text-brand-teal`,
   allArrow: `size-4 transition-transform group-hover:translate-x-1 ${motion}`,
   groups: 'grid grid-cols-3 gap-x-8 gap-y-8',
   categoryLink: `${typography.h4} text-ink transition-colors hover:text-brand-teal aria-[current=page]:text-brand-teal`,
   categoryText: `${typography.h4} text-muted`,
   categoryDescription: `mt-1 ${typography.small} text-muted`,
-  childList: 'mt-3 space-y-2 border-l border-ink/10 pl-3',
+  childList: 'mt-3 space-y-2 border-l border-line pl-3',
   childLink: `${typography.small} font-medium text-ink transition-colors hover:text-brand-teal aria-[current=page]:text-brand-teal`,
   childDisabled: `${typography.small} text-muted`,
   soon: `ml-2 inline-block rounded-full bg-brand-teal-light px-2 py-0.5 align-middle ${typography.caption} font-medium text-brand-teal`,
@@ -89,7 +89,7 @@ export const mobileNavStyles = {
     'backdrop:transition-[background-color,overlay,display] backdrop:transition-discrete backdrop:duration-300',
   ].join(' '),
   panel: 'flex h-full flex-col',
-  top: 'flex h-16 shrink-0 items-center justify-between border-b border-ink/10 px-4 sm:px-6',
+  top: 'flex h-16 shrink-0 items-center justify-between border-b border-line px-4 sm:px-6',
   title: `${typography.eyebrow} text-brand-teal`,
   close:
     'grid size-11 place-items-center rounded-full transition-colors hover:bg-brand-teal-light hover:text-brand-teal active:scale-95',
@@ -104,7 +104,7 @@ export const mobileNavStyles = {
 
   // Contact actions stay pinned at the bottom, within thumb reach
   footer:
-    'shrink-0 border-t border-ink/10 bg-brand-teal-light px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6',
+    'shrink-0 border-t border-line bg-brand-teal-light px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6',
   actions: 'grid grid-cols-3 gap-2',
   action: `flex flex-col items-center gap-1 rounded-lg bg-white py-3 ${typography.caption} font-semibold text-brand-teal shadow-sm transition active:scale-95`,
   actionIcon: 'size-6',

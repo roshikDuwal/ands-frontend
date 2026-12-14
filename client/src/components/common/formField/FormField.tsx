@@ -27,7 +27,7 @@ export function FormField({ id, label, hint, error, className, children }: FormF
 
   return (
     <div className={cn('flex flex-col gap-1.5', className)}>
-      <label htmlFor={id} className={`${typography.small} font-semibold text-ink`}>
+      <label htmlFor={id} className={`${typography.small} font-medium text-ink`}>
         {label}
       </label>
       {hint && (

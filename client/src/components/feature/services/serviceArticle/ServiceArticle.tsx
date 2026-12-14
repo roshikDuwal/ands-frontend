@@ -47,7 +47,7 @@ export function ServiceArticle({
     <>
       <PageHero
         breadcrumbs={breadcrumbs}
-        eyebrow={eyebrow ?? (service ? category?.label : 'Our services')}
+        // eyebrow={eyebrow ?? (service ? category?.label : 'Our services')}
         title={title}
         lead={lead ?? (service ? undefined : category?.description)}
       />

@@ -28,12 +28,12 @@ export function ServiceOverview({
 }: ServiceOverviewProps) {
   return (
     <ServiceArticle
-      eyebrow={eyebrow}
+      // eyebrow={eyebrow}
       title={title}
       showRelated={showRelated}
       after={
-        <div className={children ? 'mt-12' : undefined}>
-          {servicesHeading && <h2 className={`mb-6 ${typography.h2} text-ink`}>{servicesHeading}</h2>}
+        <div className={children ? 'mt-16' : undefined}>
+          {servicesHeading && <h2 className={`mb-8 ${typography.h2} text-ink`}>{servicesHeading}</h2>}
           <ServiceList services={services} />
         </div>
       }

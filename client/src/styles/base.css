@@ -12,6 +12,23 @@
     @apply font-primary text-balance;
   }
 
+  /*
+   * The accent phrase: <em> inside a heading is set in Instrument Serif italic,
+   * slightly larger because the serif runs small next to Geist.
+   */
+  :is(h1, h2) em {
+    @apply font-serif font-normal italic;
+    font-size: 1.08em;
+    letter-spacing: -0.01em;
+  }
+
+  /* Hairline borders default to the theme's line colour */
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-line);
+  }
+
   ::selection {
     @apply bg-brand-teal text-white;
   }

@@ -14,7 +14,11 @@ export function ContactPage() {
       <PageHero
         breadcrumbs={[{ label: 'Home', to: ROUTES.home }, { label: 'Contact' }]}
         eyebrow="Contact us"
-        title="Let’s talk about your business"
+        title={
+          <>
+            Let’s talk about <em>your business.</em>
+          </>
+        }
         lead="The quickest way to start is a free 15-minute compliance check on WhatsApp. Small businesses and individuals are welcome, and no question is too basic."
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -23,19 +27,23 @@ export function ContactPage() {
             {CALL_US.label}
           </a>
         </div>
-        <p className={`mt-3 ${typography.small} text-muted`}>{COMPLIANCE_CHECK.hint}</p>
+        <p className={`mt-4 ${typography.small} text-muted`}>{COMPLIANCE_CHECK.hint}</p>
       </PageHero>
 
-      <section className="pb-20">
+      <section className="section-y">
         <div className="page-container">
-          <div className="mt-16 grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="grid gap-14 lg:grid-cols-12 lg:gap-20">
             <div className="lg:col-span-7">
               <SectionHeading
                 align="left"
                 eyebrow="Send a message"
-                title="Tell us what you need"
+                title={
+                  <>
+                    Tell us <em>what you need.</em>
+                  </>
+                }
                 lead="Fill in the form and we’ll get back to you as soon as we can."
-                className="mb-8"
+                className="mb-10"
               />
               <ContactForm />
             </div>

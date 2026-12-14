@@ -92,7 +92,7 @@ function ServicesMenu() {
           <ul className={s.groups}>
             {SERVICES_NAV.map((category) => (
               <li key={category.label}>
-                {category.to ? (
+                {category.to && (
                   <Link
                     to={category.to}
                     className={s.categoryLink}
@@ -101,13 +101,8 @@ function ServicesMenu() {
                   >
                     {category.label}
                   </Link>
-                ) : (
-                  <span className={s.categoryText}>
-                    {category.label}
-                    <span className={s.soon}>Coming soon</span>
-                  </span>
                 )}
-                {category.description && <p className={s.categoryDescription}>{category.description}</p>}
+                {/* {category.description && <p className={s.categoryDescription}>{category.description}</p>} */}
 
                 {category.children && (
                   <ul className={s.childList}>

@@ -14,16 +14,16 @@ const { contact } = appConfig
 export function OfficeInfo() {
   return (
     <div className="space-y-6">
-      <Photo shot="officeEntrance" className="aspect-[4/3] w-full rounded-2xl" />
+      <Photo shot="officeEntrance" className="aspect-[4/3] w-full rounded-xl" />
 
-      <Card as="dl" variant="muted" className={`space-y-5 ${typography.small}`}>
+      <Card as="dl" variant="muted" padding="lg" className={`space-y-6 ${typography.small}`}>
         <Detail icon={<LocationIcon className="size-5" aria-hidden />} term="Head office">
           {contact.address}
           <a
             href={contact.directionsUrl}
             target="_blank"
             rel="noreferrer"
-            className="group mt-1 flex w-fit items-center gap-1 font-semibold text-brand-teal hover:underline"
+            className="group mt-1 flex w-fit items-center gap-1 font-medium text-ink underline-offset-4 hover:text-brand-teal hover:underline"
           >
             Get directions
             <ExternalIcon
@@ -57,7 +57,7 @@ function Detail({ icon, term, children }: { icon: ReactNode; term: string; child
     <div className="flex gap-3">
       <span className="mt-0.5 shrink-0 text-brand-teal">{icon}</span>
       <div>
-        <dt className="font-semibold text-ink">{term}</dt>
+        <dt className="font-medium text-ink">{term}</dt>
         <dd className="mt-0.5 text-muted">{children}</dd>
       </div>
     </div>
