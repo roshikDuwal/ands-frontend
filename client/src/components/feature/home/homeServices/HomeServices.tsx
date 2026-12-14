@@ -4,6 +4,7 @@ import { SectionHeading, typography } from '@/components/common/typography'
 import { SERVICES_NAV } from '@/constants/navigation.constants'
 import { ROUTES } from '@/constants/routes/route.constants'
 import { ArrowRightIcon } from '@/icons'
+import { cn } from '@/utils/string/cn'
 
 /** Service categories that have a page */
 const CATEGORIES = SERVICES_NAV.filter((category) => category.to)
@@ -32,13 +33,11 @@ export function HomeServices() {
           </Link>
         </div>
 
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-          {CATEGORIES.map(({ label, to, description, icon: Icon, children }) => (
-            <li key={label} className="reveal">
-              <Link
-                to={to}
-                className={`group flex h-full flex-col ${cardStyles({ hover: 'lift' })}`}
-              >
+        {/* The first category (Tax & Compliance, the firm's core work) gets a double-width card */}
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+          {CATEGORIES.map(({ label, to, description, icon: Icon, children }, index) => (
+            <li key={label} className={cn('reveal', index === 0 && 'sm:col-span-2')}>
+              <Link to={to} className={`group flex h-full flex-col ${cardStyles({ hover: 'lift' })}`}>
                 {Icon && (
                   <span className="grid size-12 place-items-center rounded-xl bg-brand-teal-light text-brand-teal transition-colors duration-300 group-hover:bg-brand-teal group-hover:text-white">
                     <Icon className="size-6" aria-hidden />
@@ -48,7 +47,12 @@ export function HomeServices() {
                 <p className={`mt-2 ${typography.small} text-muted`}>{description}</p>
 
                 {children && (
-                  <ul className={`mt-4 space-y-1.5 ${typography.small} text-ink`}>
+                  <ul
+                    className={cn(
+                      `mt-4 grid gap-1.5 ${typography.small} text-ink`,
+                      index === 0 && 'sm:grid-cols-2 sm:gap-x-6',
+                    )}
+                  >
                     {children.map((child) => (
                       <li key={child.label} className="flex gap-2">
                         <span className="mt-2 size-1.5 shrink-0 rounded-full bg-brand-teal" aria-hidden />

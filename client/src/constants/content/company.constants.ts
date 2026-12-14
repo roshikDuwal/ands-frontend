@@ -43,6 +43,12 @@ export interface TeamMember {
   photo?: string
 }
 
+/**
+ * Shows "The team you'll work with" on the About page. Off while the names below are mock:
+ * fill in the real team, then set to true. Portraits are optional; without one, initials are shown.
+ */
+export const SHOW_TEAM = false
+
 /** MOCK: replace with the real team, their roles and portraits (see docs/photo-brief.md). */
 export const TEAM: TeamMember[] = [
   { name: 'Partner name', role: 'Managing Partner', credentials: 'Chartered Accountant' },

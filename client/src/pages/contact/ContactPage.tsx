@@ -1,10 +1,12 @@
-import { SectionHeading } from '@/components/common/typography'
+import { buttonStyles } from '@/components/common/button'
+import { SectionHeading, typography } from '@/components/common/typography'
 import { ContactForm } from '@/components/feature/contact/contactForm'
 import { OfficeInfo } from '@/components/feature/contact/officeInfo'
+import { ComplianceCheckButton } from '@/components/shared/complianceCheckButton'
 import { PageHero } from '@/components/shared/pageHero'
 import { appConfig } from '@/config/app.config'
+import { CALL_US, COMPLIANCE_CHECK } from '@/constants/content/cta.constants'
 import { ROUTES } from '@/constants/routes/route.constants'
-
 
 export function ContactPage() {
   return (
@@ -13,10 +15,18 @@ export function ContactPage() {
         breadcrumbs={[{ label: 'Home', to: ROUTES.home }, { label: 'Contact' }]}
         eyebrow="Contact us"
         title="Let’s talk about your business"
-        lead="Call, message or visit us, or send a note below. Tell us what you need and the right person will get back to you."
-      />
+        lead="The quickest way to start is a free 15-minute compliance check on WhatsApp. Small businesses and individuals are welcome, and no question is too basic."
+      >
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <ComplianceCheckButton />
+          <a href={CALL_US.href} className={buttonStyles('secondary')}>
+            {CALL_US.label}
+          </a>
+        </div>
+        <p className={`mt-3 ${typography.small} text-muted`}>{COMPLIANCE_CHECK.hint}</p>
+      </PageHero>
 
-      <section className='pb-20' >
+      <section className="pb-20">
         <div className="page-container">
           <div className="mt-16 grid gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-7">

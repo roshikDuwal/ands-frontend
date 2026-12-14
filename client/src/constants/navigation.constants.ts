@@ -1,5 +1,5 @@
 import type { IconType } from 'react-icons'
-import { AuditIcon, CalculatorIcon, GrowthIcon, InsightsIcon } from '@/icons'
+import { AuditIcon, CalculatorIcon, GrowthIcon, InsightsIcon, TaxIcon } from '@/icons'
 import { ROUTES } from './routes/route.constants'
 
 export interface NavLinkItem {
@@ -23,6 +23,20 @@ export const MAIN_NAV: NavLinkItem[] = [
 ]
 
 export const SERVICES_NAV: NavLinkItem[] = [
+  {
+    label: 'Tax & Compliance',
+    to: ROUTES.services.taxAndCompliance.root,
+    description: 'Books, tax filings and registrations, kept on time.',
+    icon: TaxIcon,
+    overview:
+      'Your bookkeeping, VAT, TDS, SSF and OCR filings handled every month by one team, plus help registering a new company or fixing filings that are already late.',
+    children: [
+      { label: 'Monthly Accounting & Compliance', to: ROUTES.services.taxAndCompliance.monthlyAccounting },
+      { label: 'VAT, TDS & Income Tax', to: ROUTES.services.taxAndCompliance.vatAndTax },
+      { label: 'Company Registration', to: ROUTES.services.taxAndCompliance.companyRegistration },
+      { label: 'Late Filings & Penalty Waivers', to: ROUTES.services.taxAndCompliance.lateFilings },
+    ],
+  },
   {
     label: 'Audit & Assurance',
     to: ROUTES.services.auditAndAssurance.root,

@@ -7,9 +7,6 @@ import { ArrowRightIcon, ChevronDownIcon } from '@/icons'
 import { cn } from '@/utils/string/cn'
 import { desktopNavStyles as s } from './Header.styles'
 
-/** "Talk to us" in the header already leads to the contact page */
-const LINKS = MAIN_NAV.filter((item) => item.to !== ROUTES.contact)
-
 /** Short pause before the mega menu closes, so moving the mouse from the button to the panel doesn't close it */
 const CLOSE_DELAY_MS = 200
 
@@ -17,7 +14,7 @@ export function DesktopNav() {
   return (
     <nav className={s.nav} aria-label="Main">
       <ul className={s.list}>
-        {LINKS.map((item) => (
+        {MAIN_NAV.map((item) => (
           <li key={item.label}>
             {item.to === ROUTES.services.root ? (
               <ServicesMenu />

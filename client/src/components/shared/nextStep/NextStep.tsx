@@ -1,27 +1,47 @@
 import type { ReactNode } from 'react'
 import { Link, type LinkProps } from '@tanstack/react-router'
 import { buttonStyles } from '@/components/common/button'
-import { SectionHeading } from '@/components/common/typography'
+import { SectionHeading, typography } from '@/components/common/typography'
+import { ComplianceCheckButton } from '@/components/shared/complianceCheckButton'
+import { CALL_US, COMPLIANCE_CHECK } from '@/constants/content/cta.constants'
 
 interface NextStepProps {
   title: string
   description?: ReactNode
-  to: LinkProps['to']
-  cta: string
+  /**
+   * Send the visitor to another page instead, e.g. About → Services.
+   * Leave out to show the site's main action: the free compliance check.
+   */
+  link?: { to: LinkProps['to']; label: string }
 }
 
 /**
- * Closing band that sends the visitor to the next page of their journey
- * (home → services → a service → contact), so no page is a dead end.
+ * Closing band so no page is a dead end. By default it offers the free compliance check
+ * on WhatsApp, with a phone call as the second choice.
  */
-export function NextStep({ title, description, to, cta }: NextStepProps) {
+export function NextStep({ title, description, link }: NextStepProps) {
   return (
     <section className="bg-brand-teal-light section-y">
       <div className="page-container flex reveal flex-col items-center">
         <SectionHeading eyebrow="Next step" title={title} lead={description} />
-        <Link to={to} className={`${buttonStyles('primary')} mt-8 w-full sm:w-auto`}>
-          {cta}
-        </Link>
+
+        {link ? (
+          <Link to={link.to} className={`${buttonStyles('primary')} mt-8 w-full sm:w-auto`}>
+            {link.label}
+          </Link>
+        ) : (
+          <>
+            <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+              <ComplianceCheckButton />
+              <a href={CALL_US.href} className={buttonStyles('secondary')}>
+                {CALL_US.label}
+              </a>
+            </div>
+            <p className={`mt-4 max-w-md text-center ${typography.small} text-muted`}>
+              {COMPLIANCE_CHECK.hint}
+            </p>
+          </>
+        )}
       </div>
     </section>
   )

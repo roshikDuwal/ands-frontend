@@ -4,13 +4,13 @@ import { NextStep } from '@/components/shared/nextStep'
 import { PageHero } from '@/components/shared/pageHero'
 import { Photo } from '@/components/shared/photo'
 import { appConfig } from '@/config/app.config'
-import { TEAM, VALUES } from '@/constants/content/company.constants'
+import { SHOW_TEAM, TEAM, VALUES } from '@/constants/content/company.constants'
 import { HOME_STATS } from '@/constants/content/home.constants'
 import { ROUTES } from '@/constants/routes/route.constants'
 
 /**
- * Who the firm is, in order: the promise → the people in one picture → the story →
- * what we stand for → the promise in our own words → the team → see how we can help.
+ * Who the firm is, in order: the promise → the story → what we stand for →
+ * the promise in our own words → the team (once real names are in) → see how we can help.
  */
 export function AboutPage() {
   return (
@@ -25,13 +25,12 @@ export function AboutPage() {
       <Story />
       <Values />
       <OurPromise />
-      <Team />
+      {SHOW_TEAM && <Team />}
 
       <NextStep
         title="See how we can help"
         description="From audit and assurance to corporate finance, find the service that fits your business."
-        to={ROUTES.services.root}
-        cta="Explore our services"
+        link={{ to: ROUTES.services.root, label: 'Explore our services' }}
       />
     </>
   )
@@ -41,13 +40,7 @@ function Story() {
   return (
     <section className="section-y">
       <div className="page-container">
-        <Photo
-          shot="teamGroup"
-          priority
-          className="aspect-[4/3] w-full rounded-2xl sm:aspect-[16/9] lg:aspect-[21/9]"
-        />
-
-        <dl className="mt-8 grid grid-cols-3 gap-4 border-b border-ink/10 pb-8 lg:mt-10">
+        <dl className="grid grid-cols-3 gap-4 border-b border-ink/10 pb-8">
           {HOME_STATS.map((stat) => (
             <div key={stat.label} className="flex flex-col-reverse gap-1">
               <dt className={`${typography.small} text-muted`}>{stat.label}</dt>
@@ -138,6 +131,13 @@ function OurPromise() {
   )
 }
 
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase())
+    .join('')
+
 function Team() {
   return (
     <section className="section-y">
@@ -152,13 +152,22 @@ function Team() {
         <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-x-6">
           {TEAM.map((member, index) => (
             <li key={`${member.role}-${index}`} className="reveal">
-              <Photo
-                shot="portrait"
-                src={member.photo}
-                alt={`${member.name}, ${member.role}`}
-                labelled={false}
-                className="aspect-[4/5] w-full rounded-2xl"
-              />
+              {/* A portrait when there is one; otherwise the person's initials, never a placeholder */}
+              {member.photo ? (
+                <Photo
+                  shot="portrait"
+                  src={member.photo}
+                  alt={`${member.name}, ${member.role}`}
+                  className="aspect-[4/5] w-full rounded-2xl"
+                />
+              ) : (
+                <span
+                  className={`grid size-16 place-items-center rounded-full bg-brand-teal-light ${typography.h4} text-brand-teal`}
+                  aria-hidden
+                >
+                  {initials(member.name)}
+                </span>
+              )}
               <h3 className={`mt-4 ${typography.h4} text-ink`}>{member.name}</h3>
               <p className={`mt-0.5 ${typography.small} text-brand-teal`}>{member.role}</p>
               {member.credentials && (

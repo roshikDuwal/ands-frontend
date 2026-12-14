@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link } from '@tanstack/react-router'
 import { appConfig } from '@/config/app.config'
+import { COMPLIANCE_CHECK } from '@/constants/content/cta.constants'
 import {
   FOOTER_COMPANY_NAV,
   FOOTER_OFFICIAL_LINKS,
@@ -47,13 +48,8 @@ export function Footer() {
               </a>
             </ContactItem>
             <ContactItem icon={<WhatsAppIcon className={s.contactIcon} aria-hidden />}>
-              <a
-                className={s.contactLink}
-                href={`https://wa.me/${contact.whatsapp}`}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Chat on WhatsApp
+              <a className={s.contactLink} href={COMPLIANCE_CHECK.href} target="_blank" rel="noreferrer">
+                {COMPLIANCE_CHECK.shortLabel} on WhatsApp
               </a>
             </ContactItem>
             <ContactItem icon={<MailIcon className={s.contactIcon} aria-hidden />}>

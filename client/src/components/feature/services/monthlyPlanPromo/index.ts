@@ -1,0 +1,1 @@
+export { MonthlyPlanPromo } from './MonthlyPlanPromo'

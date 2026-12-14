@@ -36,11 +36,14 @@ export const Route = createRootRoute({
 /** The HTML document itself: rendered on the server for every page. */
 function RootDocument({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    // Browser extensions (screen recorders, writing and colour-picker tools) add attributes to
+    // <html> and <body> before React loads. suppressHydrationWarning ignores attribute differences
+    // on these two elements only; mismatches anywhere inside the page are still reported.
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
-      <body>
+      <body suppressHydrationWarning>
         {children}
         <Scripts />
       </body>

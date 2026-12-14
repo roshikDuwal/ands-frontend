@@ -71,14 +71,12 @@ export function ServiceArticle({
   )
 }
 
-/** The end of every service page: from reading about a service to talking about it. */
+/** The end of every service page: from reading about a service to a free compliance check. */
 export function ContactNextStep() {
   return (
     <NextStep
-      title="Let’s talk about your business"
-      description="Tell us what you need and one of our specialists will get back to you."
-      to={ROUTES.contact}
-      cta="Contact us"
+      title="Not sure what’s pending for your business?"
+      description="Small businesses, startups and individuals are welcome, and no question is too basic. We’ll check where you stand, for free."
     />
   )
 }

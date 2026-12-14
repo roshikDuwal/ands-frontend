@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import logo from '@/assets/images/logo.webp'
-import { buttonStyles } from '@/components/common/button'
+import { ComplianceCheckButton } from '@/components/shared/complianceCheckButton'
 import { appConfig } from '@/config/app.config'
 import { ROUTES } from '@/constants/routes/route.constants'
 import { useHeaderScroll } from '@/hooks/common/useHeaderScroll'
@@ -27,9 +27,7 @@ export function Header() {
 
           <div className={s.actions}>
             <span className={s.cta}>
-              <Link to={ROUTES.contact} className={buttonStyles('compact')}>
-                Talk to us
-              </Link>
+              <ComplianceCheckButton variant="compact" short />
             </span>
             {/* On phones calling is the main action, so it is always one tap away */}
             <a href={`tel:${appConfig.contact.primaryPhone}`} className={s.iconButton} aria-label="Call us">

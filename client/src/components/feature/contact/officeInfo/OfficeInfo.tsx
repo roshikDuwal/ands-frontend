@@ -7,7 +7,10 @@ import { ClockIcon, ExternalIcon, LocationIcon, PhoneIcon } from '@/icons'
 
 const { contact } = appConfig
 
-/** Where to find the office and when it's open, with a photo so visitors recognise the entrance. */
+/**
+ * Where to find the office and when it's open. Once a photo of the entrance exists (set `src` for
+ * `officeEntrance` in photos.constants.ts), it appears above the details so visitors recognise it.
+ */
 export function OfficeInfo() {
   return (
     <div className="space-y-6">

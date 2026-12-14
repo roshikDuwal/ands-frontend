@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import { Link } from '@tanstack/react-router'
+import { ComplianceCheckButton } from '@/components/shared/complianceCheckButton'
 import { appConfig } from '@/config/app.config'
 import { MAIN_NAV } from '@/constants/navigation.constants'
 import { ROUTES } from '@/constants/routes/route.constants'
@@ -67,6 +68,7 @@ export function MobileNav() {
           </nav>
 
           <div className={s.footer}>
+            <ComplianceCheckButton className="mb-3 w-full" />
             <div className={s.actions}>
               <a className={s.action} href={`tel:${contact.primaryPhone}`}>
                 <PhoneIcon className={s.actionIcon} aria-hidden />

@@ -8,6 +8,13 @@ export const ROUTES = {
   clients: '/ourclients',
   services: {
     root: '/services',
+    taxAndCompliance: {
+      root: '/services/TaxAndCompliance',
+      monthlyAccounting: '/services/TaxAndCompliance/MonthlyAccounting',
+      vatAndTax: '/services/TaxAndCompliance/VatTdsAndIncomeTax',
+      companyRegistration: '/services/TaxAndCompliance/CompanyRegistration',
+      lateFilings: '/services/TaxAndCompliance/LateFilingsAndPenaltyWaivers',
+    },
     auditAndAssurance: {
       root: '/services/Auditandassurance',
       internalAudit: '/services/Auditandassurance/InternalAudit',

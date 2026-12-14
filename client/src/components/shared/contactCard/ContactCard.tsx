@@ -1,14 +1,15 @@
 import { Card } from '@/components/common/card'
 import { typography } from '@/components/common/typography'
 import { appConfig } from '@/config/app.config'
+import { COMPLIANCE_CHECK } from '@/constants/content/cta.constants'
 import { ClockIcon, MailIcon, PhoneIcon, WhatsAppIcon } from '@/icons'
 
 const { contact } = appConfig
 
 const action =
-  'flex items-center gap-3 rounded-lg bg-white/10 px-4 py-3 text-white transition-colors hover:bg-white/20 active:scale-[0.98] motion-reduce:transition-none'
+  'flex items-center gap-3 rounded-lg px-4 py-3 transition-colors active:scale-[0.98] motion-reduce:transition-none'
 
-/** "Talk to a specialist" panel shown next to service content: the next step is always in reach. */
+/** "Talk to a specialist" panel shown next to service content: the free compliance check first, then call or email. */
 export function ContactCard({ topic }: { topic?: string }) {
   return (
     <Card as="section" variant="inverse" aria-labelledby="contact-card-title">
@@ -16,25 +17,34 @@ export function ContactCard({ topic }: { topic?: string }) {
       <h2 id="contact-card-title" className={`mt-3 ${typography.h3}`}>
         {topic ? `Questions about ${topic}?` : 'Have a question?'}
       </h2>
-      <p className={`mt-2 ${typography.small} text-white/75`}>
-        Call, message or email us and we’ll talk it through with you.
-      </p>
+      <p className={`mt-2 ${typography.small} text-white/75`}>{COMPLIANCE_CHECK.hint}</p>
 
       <ul className={`mt-6 space-y-2 ${typography.small} font-medium`}>
         <li>
-          <a className={action} href={`tel:${contact.primaryPhone}`}>
+          <a
+            className={`${action} bg-white text-brand-teal hover:bg-brand-teal-light`}
+            href={COMPLIANCE_CHECK.href}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <WhatsAppIcon className="size-5 shrink-0" aria-hidden />
+            {COMPLIANCE_CHECK.shortLabel}
+          </a>
+        </li>
+        <li>
+          <a
+            className={`${action} bg-white/10 text-white hover:bg-white/20`}
+            href={`tel:${contact.primaryPhone}`}
+          >
             <PhoneIcon className="size-5 shrink-0" aria-hidden />
             {contact.primaryPhone}
           </a>
         </li>
         <li>
-          <a className={action} href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noreferrer">
-            <WhatsAppIcon className="size-5 shrink-0" aria-hidden />
-            Chat on WhatsApp
-          </a>
-        </li>
-        <li>
-          <a className={action} href={`mailto:${contact.email}`}>
+          <a
+            className={`${action} bg-white/10 text-white hover:bg-white/20`}
+            href={`mailto:${contact.email}`}
+          >
             <MailIcon className="size-5 shrink-0" aria-hidden />
             <span className="truncate">{contact.email}</span>
           </a>

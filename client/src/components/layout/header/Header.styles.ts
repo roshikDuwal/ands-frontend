@@ -52,7 +52,7 @@ const navLink = [
 
 export const desktopNavStyles = {
   nav: 'hidden lg:block',
-  list: 'flex items-center gap-8',
+  list: 'flex items-center gap-6 xl:gap-8',
   link: navLink,
   chevron: `size-5 transition-transform ${motion}`,
   chevronOpen: 'rotate-180',

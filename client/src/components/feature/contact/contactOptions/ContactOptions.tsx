@@ -2,6 +2,7 @@ import type { IconType } from 'react-icons'
 import { cardStyles } from '@/components/common/card'
 import { typography } from '@/components/common/typography'
 import { appConfig } from '@/config/app.config'
+import { COMPLIANCE_CHECK } from '@/constants/content/cta.constants'
 import { ArrowRightIcon, LocationIcon, MailIcon, PhoneIcon, WhatsAppIcon } from '@/icons'
 
 const { contact } = appConfig
@@ -17,19 +18,19 @@ interface Option {
 
 const OPTIONS: Option[] = [
   {
+    icon: WhatsAppIcon,
+    title: 'Free compliance check',
+    detail: 'Send your company name and PAN status on WhatsApp',
+    action: 'Start on WhatsApp',
+    href: COMPLIANCE_CHECK.href,
+    external: true,
+  },
+  {
     icon: PhoneIcon,
     title: 'Call us',
     detail: contact.primaryPhone,
     action: 'Call now',
     href: `tel:${contact.primaryPhone}`,
-  },
-  {
-    icon: WhatsAppIcon,
-    title: 'WhatsApp',
-    detail: 'Message us any time',
-    action: 'Start a chat',
-    href: `https://wa.me/${contact.whatsapp}`,
-    external: true,
   },
   {
     icon: MailIcon,

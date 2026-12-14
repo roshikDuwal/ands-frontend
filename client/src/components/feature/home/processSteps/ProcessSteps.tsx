@@ -13,7 +13,7 @@ export function ProcessSteps() {
           tone="inverse"
           align="left"
           eyebrow="How we work"
-          title="A clear process, from first call to final advice"
+          title="From your first message to every deadline met"
           className="max-w-2xl"
         />
 

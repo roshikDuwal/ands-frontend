@@ -24,6 +24,11 @@ import { Route as ServicesBusinessServicesPayrollRouteImport } from './routes/se
 import { Route as ServicesCorporateFinanceIndexRouteImport } from './routes/services/CorporateFinance/index'
 import { Route as ServicesCorporateFinanceDueDiligenceRouteImport } from './routes/services/CorporateFinance/DueDiligence'
 import { Route as ServicesCorporateFinanceProjectFinanceAndFinancialModelingRouteImport } from './routes/services/CorporateFinance/ProjectFinanceAndFinancialModeling'
+import { Route as ServicesTaxAndComplianceIndexRouteImport } from './routes/services/TaxAndCompliance/index'
+import { Route as ServicesTaxAndComplianceCompanyRegistrationRouteImport } from './routes/services/TaxAndCompliance/CompanyRegistration'
+import { Route as ServicesTaxAndComplianceLateFilingsAndPenaltyWaiversRouteImport } from './routes/services/TaxAndCompliance/LateFilingsAndPenaltyWaivers'
+import { Route as ServicesTaxAndComplianceMonthlyAccountingRouteImport } from './routes/services/TaxAndCompliance/MonthlyAccounting'
+import { Route as ServicesTaxAndComplianceVatTdsAndIncomeTaxRouteImport } from './routes/services/TaxAndCompliance/VatTdsAndIncomeTax'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -110,6 +115,36 @@ const ServicesCorporateFinanceProjectFinanceAndFinancialModelingRoute =
     path: '/services/CorporateFinance/ProjectFinanceAndFinancialModeling',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ServicesTaxAndComplianceIndexRoute =
+  ServicesTaxAndComplianceIndexRouteImport.update({
+    id: '/services/TaxAndCompliance/',
+    path: '/services/TaxAndCompliance/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicesTaxAndComplianceCompanyRegistrationRoute =
+  ServicesTaxAndComplianceCompanyRegistrationRouteImport.update({
+    id: '/services/TaxAndCompliance/CompanyRegistration',
+    path: '/services/TaxAndCompliance/CompanyRegistration',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicesTaxAndComplianceLateFilingsAndPenaltyWaiversRoute =
+  ServicesTaxAndComplianceLateFilingsAndPenaltyWaiversRouteImport.update({
+    id: '/services/TaxAndCompliance/LateFilingsAndPenaltyWaivers',
+    path: '/services/TaxAndCompliance/LateFilingsAndPenaltyWaivers',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicesTaxAndComplianceMonthlyAccountingRoute =
+  ServicesTaxAndComplianceMonthlyAccountingRouteImport.update({
+    id: '/services/TaxAndCompliance/MonthlyAccounting',
+    path: '/services/TaxAndCompliance/MonthlyAccounting',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicesTaxAndComplianceVatTdsAndIncomeTaxRoute =
+  ServicesTaxAndComplianceVatTdsAndIncomeTaxRouteImport.update({
+    id: '/services/TaxAndCompliance/VatTdsAndIncomeTax',
+    path: '/services/TaxAndCompliance/VatTdsAndIncomeTax',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -124,9 +159,14 @@ export interface FileRoutesByFullPath {
   '/services/BusinessServices/Payroll': typeof ServicesBusinessServicesPayrollRoute
   '/services/CorporateFinance/DueDiligence': typeof ServicesCorporateFinanceDueDiligenceRoute
   '/services/CorporateFinance/ProjectFinanceAndFinancialModeling': typeof ServicesCorporateFinanceProjectFinanceAndFinancialModelingRoute
+  '/services/TaxAndCompliance/CompanyRegistration': typeof ServicesTaxAndComplianceCompanyRegistrationRoute
+  '/services/TaxAndCompliance/LateFilingsAndPenaltyWaivers': typeof ServicesTaxAndComplianceLateFilingsAndPenaltyWaiversRoute
+  '/services/TaxAndCompliance/MonthlyAccounting': typeof ServicesTaxAndComplianceMonthlyAccountingRoute
+  '/services/TaxAndCompliance/VatTdsAndIncomeTax': typeof ServicesTaxAndComplianceVatTdsAndIncomeTaxRoute
   '/services/Auditandassurance/': typeof ServicesAuditandassuranceIndexRoute
   '/services/BusinessServices/': typeof ServicesBusinessServicesIndexRoute
   '/services/CorporateFinance/': typeof ServicesCorporateFinanceIndexRoute
+  '/services/TaxAndCompliance/': typeof ServicesTaxAndComplianceIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -141,9 +181,14 @@ export interface FileRoutesByTo {
   '/services/BusinessServices/Payroll': typeof ServicesBusinessServicesPayrollRoute
   '/services/CorporateFinance/DueDiligence': typeof ServicesCorporateFinanceDueDiligenceRoute
   '/services/CorporateFinance/ProjectFinanceAndFinancialModeling': typeof ServicesCorporateFinanceProjectFinanceAndFinancialModelingRoute
+  '/services/TaxAndCompliance/CompanyRegistration': typeof ServicesTaxAndComplianceCompanyRegistrationRoute
+  '/services/TaxAndCompliance/LateFilingsAndPenaltyWaivers': typeof ServicesTaxAndComplianceLateFilingsAndPenaltyWaiversRoute
+  '/services/TaxAndCompliance/MonthlyAccounting': typeof ServicesTaxAndComplianceMonthlyAccountingRoute
+  '/services/TaxAndCompliance/VatTdsAndIncomeTax': typeof ServicesTaxAndComplianceVatTdsAndIncomeTaxRoute
   '/services/Auditandassurance': typeof ServicesAuditandassuranceIndexRoute
   '/services/BusinessServices': typeof ServicesBusinessServicesIndexRoute
   '/services/CorporateFinance': typeof ServicesCorporateFinanceIndexRoute
+  '/services/TaxAndCompliance': typeof ServicesTaxAndComplianceIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -159,9 +204,14 @@ export interface FileRoutesById {
   '/services/BusinessServices/Payroll': typeof ServicesBusinessServicesPayrollRoute
   '/services/CorporateFinance/DueDiligence': typeof ServicesCorporateFinanceDueDiligenceRoute
   '/services/CorporateFinance/ProjectFinanceAndFinancialModeling': typeof ServicesCorporateFinanceProjectFinanceAndFinancialModelingRoute
+  '/services/TaxAndCompliance/CompanyRegistration': typeof ServicesTaxAndComplianceCompanyRegistrationRoute
+  '/services/TaxAndCompliance/LateFilingsAndPenaltyWaivers': typeof ServicesTaxAndComplianceLateFilingsAndPenaltyWaiversRoute
+  '/services/TaxAndCompliance/MonthlyAccounting': typeof ServicesTaxAndComplianceMonthlyAccountingRoute
+  '/services/TaxAndCompliance/VatTdsAndIncomeTax': typeof ServicesTaxAndComplianceVatTdsAndIncomeTaxRoute
   '/services/Auditandassurance/': typeof ServicesAuditandassuranceIndexRoute
   '/services/BusinessServices/': typeof ServicesBusinessServicesIndexRoute
   '/services/CorporateFinance/': typeof ServicesCorporateFinanceIndexRoute
+  '/services/TaxAndCompliance/': typeof ServicesTaxAndComplianceIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -178,9 +228,14 @@ export interface FileRouteTypes {
     | '/services/BusinessServices/Payroll'
     | '/services/CorporateFinance/DueDiligence'
     | '/services/CorporateFinance/ProjectFinanceAndFinancialModeling'
+    | '/services/TaxAndCompliance/CompanyRegistration'
+    | '/services/TaxAndCompliance/LateFilingsAndPenaltyWaivers'
+    | '/services/TaxAndCompliance/MonthlyAccounting'
+    | '/services/TaxAndCompliance/VatTdsAndIncomeTax'
     | '/services/Auditandassurance/'
     | '/services/BusinessServices/'
     | '/services/CorporateFinance/'
+    | '/services/TaxAndCompliance/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -195,9 +250,14 @@ export interface FileRouteTypes {
     | '/services/BusinessServices/Payroll'
     | '/services/CorporateFinance/DueDiligence'
     | '/services/CorporateFinance/ProjectFinanceAndFinancialModeling'
+    | '/services/TaxAndCompliance/CompanyRegistration'
+    | '/services/TaxAndCompliance/LateFilingsAndPenaltyWaivers'
+    | '/services/TaxAndCompliance/MonthlyAccounting'
+    | '/services/TaxAndCompliance/VatTdsAndIncomeTax'
     | '/services/Auditandassurance'
     | '/services/BusinessServices'
     | '/services/CorporateFinance'
+    | '/services/TaxAndCompliance'
   id:
     | '__root__'
     | '/'
@@ -212,9 +272,14 @@ export interface FileRouteTypes {
     | '/services/BusinessServices/Payroll'
     | '/services/CorporateFinance/DueDiligence'
     | '/services/CorporateFinance/ProjectFinanceAndFinancialModeling'
+    | '/services/TaxAndCompliance/CompanyRegistration'
+    | '/services/TaxAndCompliance/LateFilingsAndPenaltyWaivers'
+    | '/services/TaxAndCompliance/MonthlyAccounting'
+    | '/services/TaxAndCompliance/VatTdsAndIncomeTax'
     | '/services/Auditandassurance/'
     | '/services/BusinessServices/'
     | '/services/CorporateFinance/'
+    | '/services/TaxAndCompliance/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -230,9 +295,14 @@ export interface RootRouteChildren {
   ServicesBusinessServicesPayrollRoute: typeof ServicesBusinessServicesPayrollRoute
   ServicesCorporateFinanceDueDiligenceRoute: typeof ServicesCorporateFinanceDueDiligenceRoute
   ServicesCorporateFinanceProjectFinanceAndFinancialModelingRoute: typeof ServicesCorporateFinanceProjectFinanceAndFinancialModelingRoute
+  ServicesTaxAndComplianceCompanyRegistrationRoute: typeof ServicesTaxAndComplianceCompanyRegistrationRoute
+  ServicesTaxAndComplianceLateFilingsAndPenaltyWaiversRoute: typeof ServicesTaxAndComplianceLateFilingsAndPenaltyWaiversRoute
+  ServicesTaxAndComplianceMonthlyAccountingRoute: typeof ServicesTaxAndComplianceMonthlyAccountingRoute
+  ServicesTaxAndComplianceVatTdsAndIncomeTaxRoute: typeof ServicesTaxAndComplianceVatTdsAndIncomeTaxRoute
   ServicesAuditandassuranceIndexRoute: typeof ServicesAuditandassuranceIndexRoute
   ServicesBusinessServicesIndexRoute: typeof ServicesBusinessServicesIndexRoute
   ServicesCorporateFinanceIndexRoute: typeof ServicesCorporateFinanceIndexRoute
+  ServicesTaxAndComplianceIndexRoute: typeof ServicesTaxAndComplianceIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -342,6 +412,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesCorporateFinanceProjectFinanceAndFinancialModelingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/TaxAndCompliance/': {
+      id: '/services/TaxAndCompliance/'
+      path: '/services/TaxAndCompliance'
+      fullPath: '/services/TaxAndCompliance/'
+      preLoaderRoute: typeof ServicesTaxAndComplianceIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/TaxAndCompliance/CompanyRegistration': {
+      id: '/services/TaxAndCompliance/CompanyRegistration'
+      path: '/services/TaxAndCompliance/CompanyRegistration'
+      fullPath: '/services/TaxAndCompliance/CompanyRegistration'
+      preLoaderRoute: typeof ServicesTaxAndComplianceCompanyRegistrationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/TaxAndCompliance/LateFilingsAndPenaltyWaivers': {
+      id: '/services/TaxAndCompliance/LateFilingsAndPenaltyWaivers'
+      path: '/services/TaxAndCompliance/LateFilingsAndPenaltyWaivers'
+      fullPath: '/services/TaxAndCompliance/LateFilingsAndPenaltyWaivers'
+      preLoaderRoute: typeof ServicesTaxAndComplianceLateFilingsAndPenaltyWaiversRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/TaxAndCompliance/MonthlyAccounting': {
+      id: '/services/TaxAndCompliance/MonthlyAccounting'
+      path: '/services/TaxAndCompliance/MonthlyAccounting'
+      fullPath: '/services/TaxAndCompliance/MonthlyAccounting'
+      preLoaderRoute: typeof ServicesTaxAndComplianceMonthlyAccountingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/TaxAndCompliance/VatTdsAndIncomeTax': {
+      id: '/services/TaxAndCompliance/VatTdsAndIncomeTax'
+      path: '/services/TaxAndCompliance/VatTdsAndIncomeTax'
+      fullPath: '/services/TaxAndCompliance/VatTdsAndIncomeTax'
+      preLoaderRoute: typeof ServicesTaxAndComplianceVatTdsAndIncomeTaxRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -363,9 +468,18 @@ const rootRouteChildren: RootRouteChildren = {
     ServicesCorporateFinanceDueDiligenceRoute,
   ServicesCorporateFinanceProjectFinanceAndFinancialModelingRoute:
     ServicesCorporateFinanceProjectFinanceAndFinancialModelingRoute,
+  ServicesTaxAndComplianceCompanyRegistrationRoute:
+    ServicesTaxAndComplianceCompanyRegistrationRoute,
+  ServicesTaxAndComplianceLateFilingsAndPenaltyWaiversRoute:
+    ServicesTaxAndComplianceLateFilingsAndPenaltyWaiversRoute,
+  ServicesTaxAndComplianceMonthlyAccountingRoute:
+    ServicesTaxAndComplianceMonthlyAccountingRoute,
+  ServicesTaxAndComplianceVatTdsAndIncomeTaxRoute:
+    ServicesTaxAndComplianceVatTdsAndIncomeTaxRoute,
   ServicesAuditandassuranceIndexRoute: ServicesAuditandassuranceIndexRoute,
   ServicesBusinessServicesIndexRoute: ServicesBusinessServicesIndexRoute,
   ServicesCorporateFinanceIndexRoute: ServicesCorporateFinanceIndexRoute,
+  ServicesTaxAndComplianceIndexRoute: ServicesTaxAndComplianceIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
